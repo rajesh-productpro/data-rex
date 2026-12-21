@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Rex DPDP demo</title>
+<meta name="claude:search" content="Data Rex, a website and clickable web product for DPDP (India Digital Personal Data Protection Act and Rules) compliance with a privacy firewall for AI tools. Visitors sign in with a tenant ID, password and two-factor code, pick a persona such as DPO, IT, HR, leadership or auditor, then connect data sources including payment gateways, map personal data, review AI access decisions, manage consent and rights requests, browse a DPDP rules library and follow an in-app help guide. Clean SaaS design in DM Sans with light and dark themes and sample data; an admin area is limited to the owner. When hosted on the web it signs in against a live backend.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f5f5f7;--panel:#fff;--ink:#1d1d1f;--mute:#6b6b72;--line:#e4e4ea;--acc:#2742f5;--accink:#fff;--accbg:#eef0ff;--red:#c4281c;--redbg:#fdeceb}
+html.dr-dark{color-scheme:dark;--bg:#0a0a0b;--soft:#121214;--panel:#1a1a1d;--ink:#f2f2f4;--mute:#9c9ca4;--line:#2a2a2f;--acc:#8592ff;--accink:#0a0a0b;--accbg:#1c2042;--red:#ff6b5e;--redbg:#3a1613}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ta{font-family:"Noto Sans Tamil","DM Sans",sans-serif}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+button,select,input,textarea{font:inherit;color:inherit}
+.seg button.on.pb{background:var(--red);color:#fff}.seg button.on.pa{background:var(--acc);color:var(--accink)}.seg button.on.pm{background:var(--ink);color:var(--bg)}
+button{cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(1.8) blur(18px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.03em;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--acc);display:inline-grid;place-items:center;font-style:normal;color:#fff;font-size:13px;font-weight:700}
+.top nav{display:flex;gap:22px;font-size:13.5px;margin-left:auto}
+.top nav a{color:var(--mute);text-decoration:none}.top nav a:hover{color:var(--ink)}
+.cta{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:10px 20px;min-height:44px;font-weight:500;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;white-space:nowrap}
+.cta.blue{background:var(--acc);color:var(--accink)}
+.cta.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.icon{width:40px;height:40px;border-radius:99px;border:1px solid var(--line);background:transparent;display:inline-grid;place-items:center;flex:none;font-size:17px;color:var(--ink);text-decoration:none}
+.hero{text-align:center;padding:clamp(56px,9vw,110px) 0 0}
+.hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.0;margin:0 auto 20px;max-width:13ch;letter-spacing:-.045em;font-weight:700}
+.hero p{font-size:clamp(15.5px,1.5vw,18px);color:var(--mute);max-width:46ch;margin:0 auto 30px;line-height:1.4}
+.eyebrow{font-size:13.5px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.shot{margin:56px auto 0;max-width:1100px;border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--soft);padding:12px 12px 0;box-shadow:0 30px 80px -40px rgba(0,0,0,.35)}
+.shot .bar3{display:flex;gap:6px;padding:4px 6px 12px}.shot .bar3 span{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.shot .in{background:var(--panel);border-radius:10px 10px 0 0;padding:clamp(14px,3vw,28px);text-align:left}
+section.band{padding:clamp(64px,10vw,120px) 0;border-top:1px solid var(--line)}
+section.band.soft{background:var(--soft)}
+.h2{font-size:clamp(26px,3.6vw,42px);line-height:1.04;margin:0 0 18px;max-width:18ch;letter-spacing:-.04em;font-weight:700}
+.sub{font-size:clamp(15px,1.4vw,17px);color:var(--mute);max-width:54ch;margin:0;line-height:1.45}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(28px,5vw,70px);align-items:center}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.ticks li{padding-left:28px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg)}
+.ticks b{font-weight:600}
+.rule{font-size:13px;color:var(--mute);display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:40px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mono{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff}
+.stat{font-size:clamp(30px,3.6vw,44px);line-height:1;font-weight:700;letter-spacing:-.04em}
+.statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:30px;margin-top:50px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:44px}
+.step{border-top:2px solid var(--ink);padding-top:16px}
+.step b{display:block;font-size:17px;margin-bottom:6px;font-weight:600}
+.step p{margin:0;color:var(--mute)}
+.personas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:40px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:13px;color:var(--mute)}
+/* sign in */
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--soft)}
+.auth .art{background:var(--acc);color:#fff;padding:clamp(24px,5vw,60px);display:flex;flex-direction:column;justify-content:space-between;gap:30px}
+.auth .art h2{font-size:clamp(24px,2.8vw,36px);line-height:1.05;letter-spacing:-.04em;margin:0;font-weight:700;max-width:14ch}
+.auth .art .logo{color:#fff}.auth .art .logo i{background:#fff;color:var(--acc)}
+.auth .form{display:grid;place-items:center;padding:clamp(20px,4vw,48px)}
+.auth .box{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,32px)}
+.auth h1{font-size:22px;margin:0 0 6px;letter-spacing:-.03em;font-weight:700}
+.field{margin-bottom:14px}
+.otp{display:flex;gap:8px}.otp input{text-align:center;font-size:20px;padding:8px 0;letter-spacing:0}
+/* console */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:var(--soft)}
+.side{background:var(--bg);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .logo{padding:4px 10px 16px}
+.side a.nv{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:9px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;white-space:nowrap}
+.side a.nv:hover{background:var(--soft)}
+.side a.nv.on{background:var(--ink);color:var(--bg)}
+.side .grp{font-size:12px;color:var(--mute);padding:14px 12px 4px}
+.side .badge{font-size:12px;background:var(--red);color:#fff;border-radius:99px;padding:0 7px}
+.side .foot{margin-top:auto;padding:12px;font-size:13px;color:var(--mute)}
+.bar-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px clamp(16px,3vw,44px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:12}
+.bar-top .ws{margin-right:auto;font-size:13px;line-height:1.3}
+.bar-top .ws b{display:block;font-weight:600;font-size:14px}
+.bar-top .ws span{color:var(--mute);font-size:13px}
+.bar-top select{width:auto;min-width:200px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.main{padding:26px clamp(16px,3vw,44px) 80px;max-width:1240px;width:100%}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ph h1{font-size:clamp(21px,2.3vw,28px);line-height:1.1;margin:0;font-weight:700;letter-spacing:-.035em;max-width:26ch}
+.ph p{margin:6px 0 0;color:var(--mute);max-width:70ch;font-size:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.big{font-size:28px;font-weight:700;line-height:1;letter-spacing:-.04em}
+.lbl{font-size:12.5px;color:var(--mute)}
+h2{font-size:16px;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);font-size:12.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tr.click{cursor:pointer}tr.click:hover td,tr.sel td{background:var(--accbg)}
+.pill{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--soft);border:1px solid var(--line);white-space:nowrap;font-weight:500}
+.pill.allowed,.pill.ok{background:var(--accbg);border-color:transparent;color:var(--acc)}
+.pill.masked{background:transparent;border-color:var(--acc);color:var(--acc)}
+.pill.blocked,.pill.bad{background:var(--red);border-color:var(--red);color:#fff}
+.pill.warn{background:var(--redbg);border-color:transparent;color:var(--red)}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:9px 18px;min-height:40px;font-weight:500;font-size:14px;white-space:nowrap}
+.btn.blue{background:var(--acc);color:var(--accink)}
+.btn.line{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:34px;padding:4px 13px;font-size:13px}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .6s}
+.bar.r i{background:var(--red)}
+.ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);flex:none}
+.ring div{width:104px;height:104px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center}
+.ring b{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.04em}
+.check{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.check:last-child{border:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:12px;margin-top:1px}
+.dot.y{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.go{color:var(--acc);font-size:13px;text-decoration:none;white-space:nowrap;margin-left:auto;font-weight:500}
+pre{background:var(--soft);border-radius:10px;padding:14px;font:12.5px/1.55 ui-monospace,Menlo,monospace;margin:0;white-space:pre-wrap}
+mark{background:var(--accbg);color:var(--acc);border-radius:4px;padding:0 4px;font-weight:600}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:5px}
+select,input[type=text],input[type=email],input[type=password]{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px}
+.verdict{border-radius:12px;padding:14px;margin-top:14px;background:var(--accbg)}
+.verdict.blocked{background:var(--redbg)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;pointer-events:none;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:3px;flex-wrap:wrap}
+.seg button{background:transparent;border:0;padding:5px 13px;border-radius:99px;min-height:34px;font-size:13px}
+.seg button.on{background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.note{font-size:13px;color:var(--mute);margin-top:20px}
+.src{display:flex;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;width:100%;min-height:64px}
+.src:hover,.src.on{border-color:var(--ink)}
+.src .st{margin-left:auto;font-size:13px;white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--panel);border-radius:20px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-shadow:0 40px 100px rgba(0,0,0,.4)}
+.prog{display:flex;gap:6px;margin:14px 0 22px}.prog i{flex:1;height:4px;border-radius:9px;background:var(--line)}.prog i.on{background:var(--acc)}
+.opt{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);text-align:left;width:100%;margin-bottom:10px}
+.opt.on{border-color:var(--acc);background:var(--accbg)}
+.opt b{display:block;font-weight:600}
+.lock{max-width:460px;margin:10vh auto;text-align:center}
+.clock{font-variant-numeric:tabular-nums}
+.copyrow{display:flex;gap:8px;align-items:stretch}.copyrow pre{flex:1}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:45;padding:22px;overflow:auto;box-shadow:-30px 0 80px -30px rgba(0,0,0,.35)}
+.tour{position:fixed;right:20px;bottom:20px;width:min(360px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:18px;padding:18px;z-index:46;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.tour .lbl{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.tour .btn{background:var(--bg);color:var(--ink)}.tour .btn.line{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 40%,transparent)}
+.ro{font-size:13px;background:var(--redbg);color:var(--red);border-radius:99px;padding:4px 12px;font-weight:500}
+@media(max-width:900px){.top nav{display:none}.auth{grid-template-columns:1fr}.auth .art{min-height:auto}.auth .art .quote{display:none}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:8px;z-index:13;border-right:0;border-bottom:1px solid var(--line)}.side .grp,.side .foot{display:none}.side .logo{padding:0 8px;flex:none}.side a.nv{flex:none}.bar-top{position:static}.bar-top select{min-width:150px;flex:1 1 160px}.bar-top .avatar{display:none}.bar-top .ws{flex-basis:100%}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.top .cta.line{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>
+window.DRT={pick:null,get(){if(this.pick)return this.pick;try{const t=localStorage.getItem('dr-theme');if(t==='dark'||t==='light')return t}catch(e){}const h=document.documentElement.dataset.theme;if(h==='dark'||h==='light')return h;return window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'},apply(){document.documentElement.classList.toggle('dr-dark',this.get()==='dark')},set(t){this.pick=t;try{localStorage.setItem('dr-theme',t)}catch(e){}this.apply()}};
+DRT.apply();new MutationObserver(()=>DRT.apply()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class']});
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="root"><p style="padding:40px;font:16px 'DM Sans',sans-serif">Loading Data Rex…</p></div>
+<div id="layer"></div>
+<div class="toast" id="toast" role="status"></div>
+<div id="modal"></div>
+
+<script>
+{
+/* ================= state ================= */
+const DEF_CFG={active:'c1',clients:[{id:'c1',name:'Kovai Pumps & Motors',industry:'Pumps and motors',people:'1,840',tenant:'kovai-pumps'},{id:'c2',name:'Sri Ranga Spinning Mills',industry:'Textiles',people:'3,200',tenant:'sriranga-mills'},{id:'c3',name:'Noyyal Multispeciality Hospital',industry:'Healthcare',people:'950',tenant:'noyyal-hospital'}],hide:[],log:[]};
+let CFG=JSON.parse(JSON.stringify(DEF_CFG));
+let OWNER=false,DB=null,LT=null;
+const S0={auth:null,persona:'dpo',connected:['tally','zoho','razorpay'],mapped:false,scanning:false,mapSys:'tally',masking:false,tamil:false,evidence:false,breach:null,guardSel:0,noticeLang:'en',sim:{agent:'ChatGPT Enterprise',data:'Employee bank details',purpose:'Payroll processing'},withdrawn:[],rights:{},dpa:[],srcCat:'All',ruleF:'All',help:false,tour:-1};
+let S=JSON.parse(JSON.stringify(S0));
+let W=null,L={step:0,tenant:'',email:'',mfa:'totp',err:''};
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const client=()=>(S.auth?.live&&LT)?LT:CFG.clients.find(c=>c.id===CFG.active)||CFG.clients[0]||DEF_CFG.clients[0];
+const CO=()=>esc(client().name);
+const DEADLINE=new Date(2027,4,13);
+const daysLeft=()=>Math.max(0,Math.ceil((DEADLINE-new Date())/864e5));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+const fmtD=d=>d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const RULES_PDF='https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf';
+const ACT_PDF='https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf';
+
+/* theme */
+const theme=()=>window.DRT.get();
+const themeBtn=()=>`<button class="icon" data-act="theme" aria-label="Switch to ${theme()==='dark'?'light':'dark'} mode" title="Switch to ${theme()==='dark'?'light':'dark'} mode">${theme()==='dark'?'☀':'☾'}</button>`;
+
+/* ================= personas ================= */
+const PERSONAS={
+ dpo:{n:'Data Protection Officer',s:'Everything, end to end',nav:['overview','sources','map','guard','ai','secure','workspace','consent','rights','processors','breach','evidence','rules'],hi:'You own DPDP compliance. Start with the open gaps.'},
+ it:{n:'IT head / CISO',s:'Connections, AI Guard, breach',nav:['overview','sources','map','guard','ai','secure','workspace','breach','rules'],hi:'Keep AI tools safe and systems connected.'},
+ hr:{n:'HR head',s:'Worker consent and requests',nav:['overview','map','secure','consent','rights','rules'],hi:'Worker data is most of your personal data. Notices and requests live here.'},
+ exec:{n:'CEO / Board',s:'Risk summary and proof',nav:['overview','ai','evidence','rules'],hi:'One view of risk, deadline and proof.'},
+ auditor:{n:'Auditor (read-only)',s:'Logs and evidence, no changes',nav:['overview','guard','ai','workspace','consent','rights','evidence','rules'],hi:'Read-only access to logs, records and evidence.',ro:true},
+ clientit:{n:'Client IT support',s:'Only data source setup',nav:['sources','ai'],hi:'Connect the systems you were asked to. Nothing else is visible.'}
+};
+const P=()=>PERSONAS[S.persona]||PERSONAS.dpo;
+const RO=()=>!!P().ro;
+
+/* ================= sample data ================= */
+const CATS=['All','Accounts and ERP','HR','Payments','Productivity','Customer','Databases and files','Devices'];
+const SOURCES=[
+ {id:'tally',n:'Tally Prime',k:'Accounts',cat:'Accounts and ERP',c:'#1f6feb',m:'bridge'},
+ {id:'sap',n:'SAP Business One',k:'ERP',cat:'Accounts and ERP',c:'#0a6ed1',m:'bridge'},
+ {id:'zoho',n:'Zoho People',k:'HRMS',cat:'HR',c:'#d4382c',m:'oauth'},
+ {id:'keka',n:'Keka HR',k:'HRMS and payroll',cat:'HR',c:'#6a3df0',m:'apikey'},
+ {id:'razorpay',n:'Razorpay',k:'Payment gateway',cat:'Payments',c:'#2b6fe6',m:'apikey'},
+ {id:'payu',n:'PayU',k:'Payment gateway',cat:'Payments',c:'#13a35a',m:'apikey'},
+ {id:'cashfree',n:'Cashfree Payments',k:'Payment gateway and payouts',cat:'Payments',c:'#5a2fd6',m:'apikey'},
+ {id:'ccav',n:'CCAvenue',k:'Payment gateway',cat:'Payments',c:'#e2492f',m:'apikey'},
+ {id:'paytm',n:'Paytm for Business',k:'UPI and payments',cat:'Payments',c:'#0b8bd6',m:'apikey'},
+ {id:'gws',n:'Google Workspace',k:'Mail and Drive',cat:'Productivity',c:'#188038',m:'oauth'},
+ {id:'m365',n:'Microsoft 365',k:'Mail and SharePoint',cat:'Productivity',c:'#0f6cbd',m:'oauth'},
+ {id:'zcrm',n:'Zoho CRM',k:'Sales',cat:'Customer',c:'#e0782f',m:'oauth'},
+ {id:'wa',n:'WhatsApp Business',k:'Customer chat',cat:'Customer',c:'#1aa260',m:'oauth'},
+ {id:'sql',n:'SQL Server / MySQL',k:'Databases',cat:'Databases and files',c:'#7a3fd1',m:'bridge'},
+ {id:'xls',n:'File share and Excel',k:'Spreadsheets',cat:'Databases and files',c:'#107c41',m:'bridge'},
+ {id:'csv',n:'Upload CSV or Excel',k:'One-off file',cat:'Databases and files',c:'#3a3a3c',m:'upload'},
+ {id:'bio',n:'eSSL biometric',k:'Attendance devices',cat:'Devices',c:'#5b5b60',m:'bridge'},
+ {id:'his',n:'Hospital HIS',k:'Patient records',cat:'Devices',c:'#b3261e',m:'bridge'}
+];
+const METHOD={oauth:'Sign in',bridge:'Bridge',apikey:'Read-only API key',upload:'Upload'};
+const PAYMAP=(n)=>[['Customer name, email, mobile','Contact','18,600','Order payment','8 years (tax and RBI rules)'],['UPI IDs and card last 4 digits, card network','Financial','18,600','Payment processing','As per RBI tokenisation rules'],['Refund bank account details','Financial','740','Refunds','Flag: kept after refund done']];
+const MAP={
+ tally:[['Vendor PAN and GSTIN','Identifier','2,310','Vendor payments','8 years (tax law)'],['Customer names and phones','Contact','4,920','Invoicing','3 years'],['Employee bank accounts','Financial','1,840','Payroll','Employment + 3 years']],
+ sap:[['Customer billing addresses','Contact','3,300','Invoicing','8 years'],['Sales rep incentives','Financial','140','Payroll','3 years']],
+ zoho:[['Aadhaar number','Government ID','1,840','EPF and ESI filing','Employment + 3 years'],['Date of birth, home address','Identity','1,840','HR records','Employment + 3 years'],['Medical fitness reports','Health','612','Factories Act checks','5 years']],
+ keka:[['Salary, PF and ESI numbers','Financial','1,840','Payroll','Employment + 3 years'],['Nominee details','Identity','1,610','EPF nomination','Employment + 3 years']],
+ razorpay:PAYMAP(),payu:PAYMAP(),cashfree:PAYMAP(),ccav:PAYMAP(),paytm:PAYMAP(),
+ gws:[['CVs in Drive “Recruitment 2024”','Profile','1,205','Hiring','Flag: older than 6 months'],['Customer emails with phone numbers','Contact','9,800','Sales follow-up','3 years']],
+ m365:[['Payslips in SharePoint','Financial','1,840','Payroll','Employment + 3 years'],['Visitor log spreadsheet','Contact','6,400','Gate security','1 year']],
+ zcrm:[['Dealer contacts','Contact','2,150','Service requests','1 year after last order'],['Customer complaint notes','Free text','880','Service','2 years']],
+ wa:[['Customer phone numbers','Contact','2,150','Service requests','1 year']],
+ sql:[['Warranty registrations','Contact','12,400','Warranty service','Warranty + 1 year'],['App login IDs','Identifier','5,100','Dealer portal','Account life']],
+ xls:[['“Contract_labour_Aug.xlsx”: names, phones, Aadhaar','Government ID','430','Contractor wages','Flag: no owner']],
+ csv:[['Uploaded file columns','Mixed','—','Declared at upload','Set at upload']],
+ bio:[['Fingerprint templates','Biometric','1,640','Attendance','Until exit, then erase'],['Shift punch times','Behaviour','1,640','Wages','3 years']],
+ his:[['Patient diagnoses','Health','48,000','Treatment','As per medical records rules'],['Children’s records (under 18)','Child','6,200','Treatment','Needs parental consent']]
+};
+const SENS=/Government|Biometric|Health|Financial|Child/;
+const LOG=[
+ {tm:'10:42',ag:'ChatGPT Enterprise',u:'Priya S · HR',sys:'Zoho People',data:'Employee names, salary bands',pur:'Salary benchmarking',d:'masked',why:'Purpose is approved for HR. Names and employee IDs became tokens before the prompt left the network, and were put back into the answer inside it.',out:'Summarise salary bands for welders, list each person with their CTC\n\n<mark>EMP_7f3a</mark>  Welder II  ₹3.4L\n<mark>EMP_91c2</mark>  Welder II  ₹3.6L\n<mark>EMP_0b77</mark>  Welder I   ₹2.9L'},
+ {tm:'10:36',ag:'Claude · MCP Razorpay',u:'Finance agent',sys:'Razorpay',data:'Failed payments with customer mobiles',pur:'Payment reconciliation',d:'masked',why:'Reconciliation is an approved purpose, but it needs amounts and order IDs, not phone numbers. Mobiles and UPI IDs were tokenised.',out:'List failed UPI payments over ₹5,000 this week\n\nord_Nx81  ₹12,400  <mark>UPI_••••a9</mark>  <mark>MOB_3f1c</mark>\nord_Nx94  ₹7,950   <mark>UPI_••••c2</mark>  <mark>MOB_88b0</mark>'},
+ {tm:'10:31',ag:'Claude · MCP Tally',u:'Finance agent',sys:'Tally Prime',data:'Vendor ledger totals',pur:'Month-end close',d:'allowed',why:'No personal data in the result. “Month-end close” is on this agent’s approved purpose list.',out:'Ledger totals by vendor group, November 2026\n\nCastings     ₹1.82 Cr\nElectricals  ₹64.1 L\nPackaging    ₹22.7 L'},
+ {tm:'10:18',ag:'Microsoft Copilot',u:'Arun K · Sales',sys:'Google Workspace',data:'Customer phone numbers',pur:'Marketing campaign',d:'blocked',why:'These customers consented to “Service requests”, not marketing. 312 people matched with no marketing consent. Nothing left the network.',out:'Blocked. No data left the network.\n\nReason   Purpose “Marketing” not covered by consent\nNext     Send a consent request to 312 customers'},
+ {tm:'09:57',ag:'In-house HR agent',u:'Shop-floor kiosk',sys:'eSSL biometric',data:'Shift punch times',pur:'Wages',d:'allowed',why:'The worker consented to “Wages” on joining, through the Tamil notice, version 3.',out:'Show my overtime hours this month\n\nOvertime  14.5 hrs  ₹2,610'},
+ {tm:'09:40',ag:'Gemini',u:'Unknown browser plugin',sys:'File share',data:'Aadhaar numbers',pur:'Not declared',d:'blocked',why:'This agent is not registered and declared no purpose. Aadhaar is a high-risk category. The IT head was alerted.',out:'Blocked. Unregistered agent.\n\nAlert sent to IT head at 09:40'}
+];
+const PRINC=[
+ {id:'P-1021',n:'Muthukumar R',t:'Employee',p:['Payroll','EPF and ESI','Attendance (fingerprint)'],l:'Tamil',d:'02 Jun 2026'},
+ {id:'P-1088',n:'Lakshmi V',t:'Employee',p:['Payroll','Health check'],l:'Tamil',d:'14 Aug 2026'},
+ {id:'C-5530',n:'Senthil Agro Traders',t:'Dealer',p:['Service requests','Marketing'],l:'English',d:'21 Sep 2026'},
+ {id:'C-5611',n:'Deepa N',t:'Customer',p:['Service requests','Online payments'],l:'English',d:'03 Oct 2026'},
+ {id:'P-1203',n:'Karthik S',t:'Contract worker',p:['Contractor wages'],l:'Tamil',d:'11 Nov 2026'},
+ {id:'A-0904',n:'Nivetha P',t:'Job applicant',p:['Hiring'],l:'English',d:'28 Nov 2026'}
+];
+const RIGHTS=[
+ {id:'R-311',n:'Deepa N',t:'Access',what:'Wants a summary of all data held, including payment records',age:4,sys:'Zoho CRM, Razorpay'},
+ {id:'R-309',n:'Ravi M (former employee)',t:'Erasure',what:'Left in 2023; asks to delete records',age:21,sys:'Zoho People, Tally, eSSL'},
+ {id:'R-305',n:'Lakshmi V',t:'Correction',what:'Wrong date of birth on EPF records',age:33,sys:'Zoho People'},
+ {id:'R-298',n:'Senthil Agro Traders',t:'Grievance',what:'Received marketing SMS after opting out',age:71,sys:'Zoho CRM'},
+ {id:'R-290',n:'Karthik S',t:'Nomination',what:'Nominates his wife to act for him',age:12,sys:'Consent ledger'}
+];
+const PROCS=[
+ {n:'Payroll bureau',w:'Salary processing',d:'Bank details, PAN',loc:'Chennai, India',dpa:true,ai:'No'},
+ {n:'Razorpay',w:'Online payments',d:'Customer contact, payment data',loc:'India',dpa:true,ai:'No'},
+ {n:'SMS gateway',w:'Notices and OTPs',d:'Phone numbers',loc:'India',dpa:false,ai:'No'},
+ {n:'OpenAI (ChatGPT Enterprise)',w:'Staff AI assistant',d:'Masked prompts only',loc:'United States',dpa:true,ai:'Yes'},
+ {n:'Courier partner',w:'Spare-part delivery',d:'Names, addresses, phones',loc:'India',dpa:false,ai:'No'}
+];
+/* DPDP library: Act sections and Rules as notified 14 Nov 2025 */
+const LAW=[
+ {k:'Rule 1',t:'Short title and commencement',w:'Rules 1, 2 and 17 to 21 took effect on 14 Nov 2025; Rule 4 one year later; Rules 3, 5 to 16, 22 and 23 eighteen months later.',from:'14 Nov 2025',c:'Readiness countdown',go:'overview',src:'r'},
+ {k:'Rule 3',t:'Notice by Data Fiduciary',w:'A notice that stands on its own, in clear and plain language, with an itemised list of personal data, the specific purpose, and links to withdraw consent, use rights and complain to the Board.',from:'13 May 2027',c:'Consent · notice builder, English and Tamil',go:'consent',src:'r'},
+ {k:'Rule 4',t:'Consent Managers',w:'Registration and obligations of Consent Managers, which must be companies incorporated in India.',from:'14 Nov 2026',c:'Consent · integrates with registered Consent Managers',go:'consent',src:'r'},
+ {k:'Rule 6',t:'Reasonable security safeguards',w:'Encryption, obfuscation, masking or virtual tokens; access control; logs and monitoring to detect unauthorised access; backups; logs kept for one year; safeguards written into processor contracts.',from:'13 May 2027',c:'AI Guard · masking, access log; Processors',go:'guard',src:'r'},
+ {k:'Rule 7',t:'Intimation of personal data breach',w:'Tell each affected person without delay. Tell the Board without delay, then send a detailed report within 72 hours of becoming aware.',from:'13 May 2027',c:'Breach · 72-hour clock and draft report',go:'breach',src:'r'},
+ {k:'Rule 8',t:'Time period for erasure',w:'Named classes of large platforms must erase after three years of inactivity, with 48 hours’ notice first. Logs of processing are kept for at least one year.',from:'13 May 2027',c:'Data map · retention clocks and erasure',go:'map',src:'r'},
+ {k:'Rule 9',t:'Contact information',w:'Publish the business contact of the Data Protection Officer or a person who can answer questions about processing, on the website or app and in every response.',from:'13 May 2027',c:'Evidence · published contact',go:'evidence',src:'r'},
+ {k:'Rule 10',t:'Verifiable consent for children',w:'Verifiable consent of a parent before processing a child’s personal data, using reliable identity and age details.',from:'13 May 2027',c:'Data map · child data flag',go:'map',src:'r'},
+ {k:'Rule 11',t:'Persons with disability',w:'Verifiable consent of a lawful guardian, checked against the relevant appointment.',from:'13 May 2027',c:'Consent ledger · guardian field',go:'consent',src:'r'},
+ {k:'Rule 13',t:'Significant Data Fiduciaries',w:'Annual Data Protection Impact Assessment and audit, checks that algorithms do not harm rights, and data localisation for notified data.',from:'13 May 2027',c:'Evidence · DPIA and audit pack',go:'evidence',src:'r'},
+ {k:'Rule 14',t:'Rights of Data Principals',w:'Publish how to make requests. Answer grievances within a period of at most 90 days. Support nominations.',from:'13 May 2027',c:'Rights requests · 90-day clocks',go:'rights',src:'r'},
+ {k:'Rule 15',t:'Transfer outside India',w:'Transfers abroad follow requirements the Central Government may set by order.',from:'13 May 2027',c:'Processors · location column',go:'processors',src:'r'},
+ {k:'Section 4–7',t:'Grounds for processing and consent',w:'Process only for a lawful purpose, with consent or a legitimate use. Consent is free, specific, informed, unconditional and unambiguous, and withdrawal must be as easy as giving it.',from:'13 May 2027',c:'AI Guard · purpose binding; Consent',go:'guard',src:'a'},
+ {k:'Section 8',t:'General obligations of Data Fiduciaries',w:'Accuracy, security safeguards, breach intimation, erasure when the purpose ends, processors only under contract, and a grievance mechanism.',from:'13 May 2027',c:'Processors, Data map, Breach',go:'processors',src:'a'},
+ {k:'Section 11–14',t:'Rights of Data Principals',w:'Access to information, correction and erasure, grievance redressal, and nomination.',from:'13 May 2027',c:'Rights requests',go:'rights',src:'a'},
+ {k:'Section 33',t:'Penalties (Schedule)',w:'Up to ₹250 crore for failing to take reasonable security safeguards; up to ₹200 crore for breach intimation failures or children’s data violations; up to ₹50 crore for other breaches of the Act or Rules.',from:'13 May 2027',c:'Readiness · risk view',go:'overview',src:'a'}
+];
+const AGENTS=['ChatGPT Enterprise','Microsoft Copilot','Claude (MCP)','In-house HR agent','Unregistered plugin'];
+const DATA=['Employee bank details','Aadhaar numbers','Customer phone numbers','Customer UPI IDs','Shift punch times','Vendor ledger totals'];
+const PURP=['Payroll processing','Payment reconciliation','Marketing campaign','Month-end close','Salary benchmarking','Not declared'];
+const ALLOWED={'Employee bank details':['Payroll processing'],'Aadhaar numbers':['Payroll processing'],'Customer phone numbers':['Payment reconciliation'],'Customer UPI IDs':['Payment reconciliation'],'Shift punch times':['Payroll processing','Salary benchmarking']};
+function decide({agent,data,purpose}){
+ if(agent==='Unregistered plugin')return['blocked','This agent is not registered. Every AI tool must be approved before it can read company data.'];
+ if(purpose==='Not declared')return['blocked','No purpose declared. Personal data may be processed only for a specified, lawful purpose (Section 4).'];
+ if(data==='Vendor ledger totals')return['allowed','No personal data in scope. The request passes and is logged.'];
+ if(!(ALLOWED[data]||[]).includes(purpose))return['blocked',`People gave consent to use ${data.toLowerCase()} for other purposes, not ${purpose.toLowerCase()}. Stopped and logged.`];
+ if(/bank|Aadhaar|UPI|phone/.test(data))return['masked','Purpose matches consent. High-risk fields become tokens before reaching the AI model, and the answer is filled back in inside the network (Rule 6).'];
+ return['allowed','Purpose matches consent and the fields are low risk. Allowed and logged for one year.'];
+}
+
+/* ================= readiness ================= */
+const CHECKS=[
+ {t:'Connect every system that holds personal data',r:'Rule 6',w:10,done:()=>S.connected.length>=6,go:'sources',cta:'Connect sources'},
+ {t:'Personal data inventory with purpose and retention',r:'Section 8(7), Rule 8',w:12,done:()=>S.mapped,go:'map',cta:'Run mapping agent'},
+ {t:'AI tool calls checked against purpose, with masking',r:'Rule 6(1)(a)',w:14,done:()=>S.masking,go:'guard',cta:'Turn on Guard'},
+ {t:'Itemised notice in English and Tamil',r:'Rule 3',w:8,done:()=>S.tamil,go:'consent',cta:'Publish notice'},
+ {t:'Consent per purpose, withdrawal as easy as giving it',r:'Section 6(4)',w:10,done:()=>true},
+ {t:'Rights and grievances answered within 90 days',r:'Rule 14',w:10,done:()=>!RIGHTS.some(x=>x.age>60&&!S.rights[x.id]),go:'rights',cta:'Clear overdue'},
+ {t:'Contracts in place with every Data Processor',r:'Section 8(2)',w:8,done:()=>PROCS.every((p,i)=>p.dpa||S.dpa.includes(i)),go:'processors',cta:'Send contracts'},
+ {t:'Access logs kept for one year',r:'Rule 6(1)(e)',w:8,done:()=>true},
+ {t:'72-hour breach report drill completed',r:'Rule 7',w:10,done:()=>!!S.breach,go:'breach',cta:'Run drill'},
+ {t:'Evidence pack ready for the Data Protection Board',r:'Section 10, Rule 13',w:10,done:()=>S.evidence,go:'evidence',cta:'Generate pack'}
+];
+const score=()=>CHECKS.reduce((a,c)=>a+(c.done()?c.w:0),0);
+
+/* ================= help ================= */
+const HELP={
+ overview:['Read the score: 100 means every DPDP duty below is covered.','Each open gap has a link on the right. Click it to go straight to the fix.','The countdown shows days left until most Rules apply on 13 May 2027.'],
+ sources:['Pick a category, then click a system to connect.','Choose “I’ll do it now” or “Send to client IT support”.','Follow the method shown: sign in, paste a read-only API key, run one bridge command, or upload a file.','Data Rex verifies the access is read-only before it maps anything.'],
+ map:['Click “Run mapping agent” after connecting sources.','Click a system on the left to see what personal data it holds.','Red flags are items with no owner or kept too long. Fix them with the owner.'],
+ guard:['Turn on Guard to start checking every AI request.','Click a row in the log to see exactly what the AI tool received.','Use “Test a request” to show a prospect how a purpose is allowed, masked or blocked.'],
+ consent:['Each row is a person with the purposes they agreed to.','Click “Withdraw” to see systems stop and erasure get scheduled.','Switch the notice to Tamil and publish it to workers.'],
+ rights:['Each request has a 90-day clock (Rule 14).','Red bars are close to the deadline. Resolve those first.','“Resolve with AI draft” writes the reply from the data map; a person approves it.'],
+ processors:['List every vendor that handles personal data for you.','Send the DPDP contract to any vendor without one.'],
+ breach:['Start a drill to practise the 72-hour process.','Work down the checklist; the Board report is drafted for you.'],
+ evidence:['Generate the pack when an auditor, the Board or a large customer asks.','Copy the summary to paste into an email.'],
+ ai:['Each card is an AI model the customer can use: Amazon Bedrock, Claude, Gemini, or Codex and GPT.','Click Connect or Settings to choose the region, model and how access is granted.','Secrets stay in the customer’s cloud or vault; only a reference is stored.'],
+ secure:['Type a message or click an example. Personal data is found as you type.','Pick the purpose, then click “Send securely”.','See exactly what the AI received, then the answer with real values restored.','Each call is logged in AI Guard without the message text.'],
+ workspace:['Pick the use case that fits the customer; it sets which data AI may see.','Adjust any category to mask, block or allow.','Choose residency, key ownership, deployment and log retention.'],
+ rules:['Search or filter the DPDP Act sections and Rules.','Each item shows when it starts and which screen covers it.','Open the official MeitY text for the exact wording.'],
+ admin:['Add a prospect so the whole demo shows their name and tenant.','Hide modules you do not want to show.','Reset the demo before each meeting.']
+};
+const TOUR=[
+ {go:'overview',t:'Readiness',d:'Your DPDP score, the deadline and every open gap in one place.'},
+ {go:'sources',t:'Connect data sources',d:'Accounts, HR, payment gateways, email and devices, read-only, in minutes.'},
+ {go:'map',t:'Map personal data',d:'The mapping agent finds what personal data each system holds and flags risks.'},
+ {go:'guard',t:'AI Guard',d:'Every AI request is checked against purpose and consent, then allowed, masked or blocked.'},
+ {go:'secure',t:'Secure AI chat',d:'Type real-looking personal data and watch it get masked before Claude answers, live.'},
+ {go:'rights',t:'Rights requests',d:'Access, correction, erasure and grievance requests with 90-day clocks.'},
+ {go:'rules',t:'DPDP rules library',d:'Every Section and Rule, its start date, and the screen that covers it.'}
+];
+
+/* ================= website ================= */
+function site(){
+ return `
+ <header class="top"><div class="wrap"><a class="logo" href="#home"><i>R</i>Data Rex</a>
+  <nav><a href="#s-guard">AI Guard</a><a href="#s-map">Data map</a><a href="#s-connect">Connect</a><a href="#s-personas">Teams</a><a href="#s-rules">DPDP Rules</a></nav>
+  <div class="row" style="gap:8px;flex-wrap:nowrap;margin-left:auto">${themeBtn()}<a class="cta line" href="#signin">Sign in</a><a class="cta" href="#signin">Open console</a></div></div></header>
+ <section class="hero"><div class="wrap">
+  <div class="eyebrow">DPDP-safe AI for Indian companies</div>
+  <h1>Use AI freely. Keep personal data lawful.</h1>
+  <p>Data Rex sits between your AI tools and your business systems. It checks every request against the DPDP Act and Rules, masks what should not leave, and keeps the proof.</p>
+  <div class="row" style="justify-content:center"><a class="cta blue" href="#signin">See it working</a><a class="cta line" href="#s-rules">How it maps to the Rules</a></div>
+  <div class="shot"><div class="bar3"><span></span><span></span><span></span></div><div class="in">
+   <div class="row between" style="margin-bottom:12px"><b>AI Guard · today</b><span class="lbl">1,284 AI calls checked · 23 blocked · 141 masked</span></div>
+   <table class="stack"><thead><tr><th>AI tool</th><th>Asked for</th><th>Purpose</th><th>Decision</th></tr></thead><tbody>
+   ${LOG.slice(0,4).map(x=>`<tr><td>${x.ag}<div class="lbl">${x.u}</div></td><td>${x.data}</td><td>${x.pur}</td><td><span class="pill ${x.d}">${cap(x.d)}</span></td></tr>`).join('')}
+   </tbody></table></div></div>
+ </div></section>
+
+ <section class="band soft"><div class="wrap">
+  <h2 class="h2">${daysLeft()} days until the DPDP Rules apply in full.</h2>
+  <p class="sub">From 13 May 2027 every Data Fiduciary in India, from a 200-person foundry to a large hospital, must show notice, consent, security safeguards, breach reporting and erasure. There is no exemption for mid-size firms.</p>
+  <div class="statrow">
+   <div><div class="stat">₹250 Cr</div><div class="lbl">Maximum penalty for failing to take reasonable security safeguards</div></div>
+   <div><div class="stat">72 hrs</div><div class="lbl">To send the Data Protection Board a detailed breach report</div></div>
+   <div><div class="stat">90 days</div><div class="lbl">Outer limit to answer a Data Principal’s grievance</div></div>
+  </div>
+ </div></section>
+
+ <section class="band" id="s-guard"><div class="wrap feat">
+  <div><div class="eyebrow">AI Guard</div><h2 class="h2">A privacy firewall for every AI agent.</h2>
+   <p class="sub">ChatGPT, Copilot, Claude, Gemini or your own agents connected through MCP. Each call declares a purpose. Data Rex matches it against consent and policy, then allows, masks or blocks it.</p>
+   <ul class="ticks"><li><b>Purpose binding.</b> Every AI request is tied to a lawful purpose and to what people agreed to.<span class="rule">Sections 4 to 7</span></li>
+   <li><b>Masking in the data path.</b> Aadhaar, bank, UPI, health and biometric fields become tokens before they leave the network.<span class="rule">Rule 6(1)(a)</span></li>
+   <li><b>Tamper-evident log.</b> Who asked, which agent, which data, what purpose, what decision, kept for a year.<span class="rule">Rule 6(1)(e)</span></li></ul></div>
+  <div class="card" style="border-radius:20px;padding:24px">
+   <div class="lbl">What the finance agent received from Razorpay</div>
+   <pre style="margin:10px 0 16px">${LOG[1].out}</pre>
+   <div class="row between"><span class="pill masked">Masked</span><span class="lbl">Customer mobiles never left ${CO()}</span></div>
+  </div>
+ </div></section>
+
+ <section class="band soft" id="s-map"><div class="wrap feat">
+  <div class="card" style="border-radius:20px;padding:24px">
+   ${[['Tally Prime',3],['Zoho People',3],['Razorpay',3],['File share and Excel',1]].map(([n,c])=>`<div class="check"><span class="dot y">✓</span><div style="flex:1"><b style="font-weight:500">${n}</b><div class="bar" style="margin-top:8px"><i style="width:100%"></i></div></div><span class="lbl">${c} types</span></div>`).join('')}
+   <div class="verdict blocked"><b>Found: “Contract_labour_Aug.xlsx”</b><div style="font-size:14px">430 Aadhaar numbers with no owner and no retention date</div></div>
+  </div>
+  <div><div class="eyebrow">Data map</div><h2 class="h2">Your personal data inventory in a day, not six weeks.</h2>
+   <p class="sub">A mapping agent reads metadata and small samples inside the network, classifies what it finds, and proposes purpose, owner and retention for each item. Your team approves; nothing is copied out.</p>
+   <ul class="ticks"><li><b>Built for Indian stacks.</b> Tally, Zoho, Keka, Razorpay, PayU, Cashfree, biometric attendance, WhatsApp and Excel.</li>
+   <li><b>Workforce first.</b> Worker Aadhaar, bank, health and fingerprint data, with Tamil notices.</li>
+   <li><b>Retention clocks.</b> Erase when the purpose ends.<span class="rule">Section 8(7), Rule 8</span></li></ul></div>
+ </div></section>
+
+ <section class="band" id="s-connect"><div class="wrap">
+  <div class="eyebrow">Connect</div><h2 class="h2">Client IT connects a system in about ten minutes.</h2>
+  <p class="sub">Sign in for cloud apps, paste a read-only API key for payment gateways, or run one command that installs an outbound-only bridge for Tally, databases and devices. No firewall ports are opened.</p>
+  <div class="steps">
+   <div class="step"><b>1 · Pick the system</b><p>Choose a ready connector, or send a setup link to the client’s IT support.</p></div>
+   <div class="step"><b>2 · Grant read-only access</b><p>Sign in, paste a key, or run one command. Data Rex asks only for read-only access.</p></div>
+   <div class="step"><b>3 · Verify and map</b><p>Data Rex tests the connection, proves it is read-only, and starts mapping.</p></div>
+  </div>
+  <div class="tiles">${SOURCES.filter(s=>s.id!=='csv').slice(0,12).map(s=>`<div class="tile"><span class="mono" style="background:${s.c}">${s.n[0]}</span><div><b style="font-weight:600">${s.n}</b><div class="lbl">${s.k}</div></div></div>`).join('')}</div>
+ </div></section>
+
+ <section class="band soft" id="s-personas"><div class="wrap">
+  <div class="eyebrow">One portal, every team</div><h2 class="h2">Each person sees only what their role needs.</h2>
+  <div class="personas">${Object.values(PERSONAS).map(p=>`<div class="tile"><b style="font-weight:600">${p.n}</b><div class="lbl">${p.s}</div></div>`).join('')}</div>
+  <div class="grid g3" style="margin-top:40px">
+   ${[['Tenant sign-in with 2FA','Every company has its own tenant ID. Password plus an authenticator app, SMS or email code.'],['India-hosted or on-premise','Run in an Indian cloud region or inside your own network. Metadata only leaves the source.'],['Full audit trail','Every sign-in, admin change and AI decision is logged and kept for a year.']].map(([a,b])=>`<div class="card"><b style="font-weight:600;font-size:15.5px">${a}</b><p class="lbl" style="font-size:14px;margin:6px 0 0">${b}</p></div>`).join('')}
+  </div>
+ </div></section>
+
+ <section class="band" id="s-rules"><div class="wrap">
+  <div class="eyebrow">DPDP Act 2023 and Rules 2025</div><h2 class="h2">Every obligation, mapped to a screen.</h2>
+  <p class="sub">Linked to the official text from MeitY, with start dates and the control that covers each one.</p>
+  <div class="card" style="margin-top:36px;padding:6px 18px"><table class="stack"><thead><tr><th>Provision</th><th>Duty</th><th>Starts</th><th>In Data Rex</th></tr></thead><tbody>
+   ${LAW.filter(x=>x.src==='r').slice(1,9).map(r=>`<tr><td><b style="font-weight:600">${r.k}</b></td><td>${r.t}</td><td>${r.from}</td><td>${r.c}</td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="row" style="margin-top:18px"><a href="${RULES_PDF}">Official DPDP Rules, 2025 (MeitY PDF)</a><a href="${ACT_PDF}">Official DPDP Act, 2023 (MeitY PDF)</a></div>
+ </div></section>
+
+ <section class="band soft" style="text-align:center"><div class="wrap">
+  <h2 class="h2" style="margin-inline:auto">Built in Coimbatore, for the companies around it.</h2>
+  <p class="sub" style="margin:0 auto 30px">Textile mills, pump and motor makers, foundries, hospitals, colleges and IT parks.</p>
+  <a class="cta blue" href="#signin">Open the console</a>
+ </div></section>
+ <footer><div class="wrap row between"><span>Data Rex · DPDP-safe AI</span><span>Product demo with sample data. Data Rex produces compliance evidence; it is not legal advice.</span></div></footer>`;
+}
+
+/* ================= sign in ================= */
+function signin(){
+ const steps=['Tenant','Password','Two-factor','Code','Role'];
+ let b='';
+ if(L.step===0)b=`<h1>Sign in to Data Rex</h1><p class="lbl" style="margin:0 0 20px">Enter your company’s tenant ID. Your administrator gives you this.</p>
+  <form data-form="tenant"><div class="field"><label for="lTenant">Tenant ID</label><input type="text" id="lTenant" autocomplete="organization" placeholder="${esc(client().tenant||'your-company')}" value="${esc(L.tenant)}" required></div>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}
+  <button class="btn blue full" type="submit">Continue</button></form>
+  <p class="lbl" style="margin-top:16px">Demo tenants: ${CFG.clients.map(c=>`<a href="#signin" data-tenant="${esc(c.tenant||c.id)}">${esc(c.tenant||c.id)}</a>`).join(', ')}</p>`;
+ else if(L.step===1)b=`<h1>Welcome back</h1><p class="lbl" style="margin:0 0 20px">Tenant <b>${esc(L.tenant)}</b> · <a href="#signin" data-act="lBack">change</a></p>
+  <form data-form="pw"><div class="field"><label for="lEmail">Work email</label><input type="email" id="lEmail" autocomplete="username" placeholder="name@company.in" value="${esc(L.email)}" required></div>
+  <div class="field"><label for="lPw">Password</label><input type="password" id="lPw" autocomplete="current-password" required minlength="4"></div>
+  <button class="btn blue full" type="submit">Sign in</button></form>
+  <div class="row" style="margin:16px 0 0;gap:8px"><button class="btn line sm" style="flex:1" data-act="sso">Microsoft Entra ID</button><button class="btn line sm" style="flex:1" data-act="sso">Google Workspace</button></div>
+  <p class="lbl" style="margin-top:14px">Demo only: any password works and nothing is sent or saved.</p>`;
+ else if(L.step===2)b=`<h1>Two-step verification</h1><p class="lbl" style="margin:0 0 18px">Choose how to confirm it’s you. Your tenant requires 2FA for every sign-in.</p>
+  ${[['totp','Authenticator app','Microsoft Authenticator, Google Authenticator or any TOTP app'],['sms','SMS code','Sent to your mobile ending ••42'],['email','Email code','Sent to your work email'],['key','Security key or passkey','Windows Hello, Touch ID or a hardware key']].map(([k,t,d])=>`<button class="opt ${L.mfa===k?'on':''}" data-mfa="${k}"><span class="dot ${L.mfa===k?'y':''}"></span><span><b>${t}</b><span class="lbl">${d}</span></span></button>`).join('')}
+  <button class="btn blue full" data-act="lNext">Continue</button>`;
+ else if(L.step===3)b=L.mfa==='key'?`<h1>Use your security key</h1><p class="lbl" style="margin:0 0 18px">Touch your key or confirm with Windows Hello when your device asks.</p><button class="btn blue full" data-act="lCode">I’ve confirmed</button><p class="lbl" style="margin-top:14px"><a href="#signin" data-act="lMfa">Use another method</a></p>`
+  :`<h1>Enter the 6-digit code</h1><p class="lbl" style="margin:0 0 18px">${L.mfa==='totp'?'Open your authenticator app and enter the code for Data Rex.':L.mfa==='sms'?'We sent a code to your mobile ending ••42.':'We sent a code to your work email.'}</p>
+  <form data-form="code"><div class="otp">${[0,1,2,3,4,5].map(i=>`<input type="text" inputmode="numeric" maxlength="1" id="otp${i}" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
+  <button class="btn blue full" type="submit" style="margin-top:16px">Verify</button></form>
+  <p class="lbl" style="margin-top:14px">Demo only: any 6 digits work. ${L.mfa!=='totp'?'<a href="#signin" data-act="resend">Resend code</a> · ':''}<a href="#signin" data-act="lMfa">Use another method</a></p>`;
+ else b=`<h1>Choose your view</h1><p class="lbl" style="margin:0 0 18px">Each role sees the screens it needs. You can switch later from the top bar.</p>
+  ${Object.entries(PERSONAS).map(([k,p])=>`<button class="opt ${S.persona===k?'on':''}" data-pick="${k}"><span class="dot ${S.persona===k?'y':''}"></span><span><b>${p.n}</b><span class="lbl">${p.s}</span></span></button>`).join('')}
+  <button class="btn blue full" data-act="enter">Open portal</button>`;
+ if(LIVE)b=liveStep(b);
+ return `<div class="auth"><div class="art"><div class="row between"><a class="logo" href="#home"><i>R</i>Data Rex</a>${themeBtn().replace('class="icon"','class="icon" style="color:#fff;border-color:rgba(255,255,255,.4)"')}</div>
+  <h2>Use AI freely. Keep personal data lawful.</h2>
+  <p class="quote" style="margin:0;opacity:.85;max-width:40ch">Tenant-isolated, India-hosted, with two-factor sign-in for every user.</p>${LIVE?'<p class="lbl" style="color:#fff;opacity:.8;margin-top:12px">Live workspace on Supabase, Mumbai</p>':''}</div>
+  <div class="form"><div class="box"><div class="prog" style="margin-top:0">${steps.map((x,i)=>`<i class="${i<=L.step?'on':''}" title="${x}"></i>`).join('')}</div>${b}</div></div></div>`;
+}
+
+/* ================= console views ================= */
+const NAV=[['','Comply'],['overview','Readiness'],['sources','Data sources'],['map','Data map'],['guard','AI Guard'],['','AI and workspace'],['ai','AI connections'],['secure','Secure AI chat'],['workspace','Workspace'],['','Data Principals'],['consent','Consent'],['rights','Rights requests'],['','Prove'],['processors','Processors'],['breach','Breach'],['evidence','Evidence'],['','Reference'],['rules','DPDP rules library']];
+const head=(h,p,right='')=>`<div class="ph"><div><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>${right}</div>`;
+const sel=(id,l,o,v)=>`<div><label for="${id}">${l}</label><select id="${id}">${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+const act=(cls,attr,label)=>`<button class="btn ${cls}" ${attr} ${RO()?'disabled title="Read-only role"':''}>${label}</button>`;
+
+const V={
+overview(){
+ const s=score(),open=CHECKS.filter(c=>!c.done()),pn=P().nav;
+ return head(S.persona==='exec'?(s>=95?'Ready for 13 May 2027':`${s}/100 ready, ${daysLeft()} days to go`):s>=95?'Ready for 13 May 2027':`${open.length} gaps to close before the deadline`,`${P().hi}`)+`
+ <div class="grid g2">
+  <div class="card row" style="gap:24px">
+   <div class="ring" style="--p:${s}"><div><span><b>${s}</b><br><span class="lbl">of 100</span></span></div></div>
+   <div style="flex:1;min-width:160px"><div class="lbl">Status</div><div style="font-size:19px;font-weight:600;margin:2px 0 12px">${s>=95?'Audit ready':s>=75?'Nearly there':'At risk'}</div>
+   <div class="lbl">Days until the Rules apply</div><div class="big">${daysLeft()}</div></div>
+  </div>
+  <div class="card grid g4" style="gap:14px;align-content:center">
+   ${(S.persona==='exec'?[['Max penalty exposure','₹250 Cr'],['Open gaps',open.length],['AI calls blocked today',S.masking?23:0],['Overdue grievances',RIGHTS.filter(x=>x.age>60&&!S.rights[x.id]).length]]:[['Sources connected',S.connected.length],['Personal data types',S.mapped?S.connected.reduce((a,id)=>a+MAP[id].length,0):'—'],['AI calls today','1,284'],['Blocked today',S.masking?23:0]]).map(([a,b])=>`<div><div class="lbl">${a}</div><div class="big">${b}</div></div>`).join('')}
+  </div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>DPDP obligations</h2>
+  ${CHECKS.map(c=>`<div class="check"><span class="dot ${c.done()?'y':''}">${c.done()?'✓':''}</span><div><div>${c.t}</div><div class="lbl">${c.r}</div></div>${!c.done()&&c.go&&pn.includes(c.go)&&!RO()?`<a class="go" href="#${c.go}">${c.cta} →</a>`:''}</div>`).join('')}
+ </div><p class="note">Sample company data. References follow the DPDP Act 2023 and the Rules notified 14 Nov 2025.</p>`;
+},
+sources(){
+ const list=SOURCES.filter(s=>S.srcCat==='All'||s.cat===S.srcCat);
+ return head('Data sources',`Connect each system once: read-only, metadata only. Set it up here, or send a link to ${CO()}’s IT support.`,act('line','data-act="invite"','Send setup link to client IT'))+`
+ <div class="seg" style="margin-bottom:16px" role="tablist">${CATS.map(c=>`<button class="${S.srcCat===c?'on':''}" data-cat="${c}">${c}</button>`).join('')}</div>
+ <div class="grid g3">${list.map(s=>{const on=S.connected.includes(s.id);return `<button class="src" data-src="${s.id}" ${RO()?'disabled':''}><span class="mono" style="background:${s.c}">${s.n[0]}</span><span><b style="font-weight:600">${s.n}</b><br><span class="lbl">${s.k} · ${METHOD[s.m]}</span></span><span class="st">${on?'<span class="pill ok">Connected</span>':'<span class="lbl">Connect →</span>'}</span></button>`}).join('')}</div>
+ <div class="card" style="margin-top:16px"><h2>Connected (${S.connected.length})</h2>
+ <table class="stack"><thead><tr><th>Source</th><th>Method</th><th>Access</th><th>Last check</th></tr></thead><tbody>
+ ${S.connected.map((id,i)=>{const s=SOURCES.find(x=>x.id===id);return `<tr><td>${s.n}</td><td>${s.m==='oauth'?'Signed in (OAuth)':s.m==='bridge'?'Data Rex Bridge, outbound only':s.m==='apikey'?'Read-only API key, encrypted':'File upload'}</td><td><span class="pill ok">Read-only verified</span></td><td>Today, ${['09:02','09:05','09:11','09:14'][i%4]}</td></tr>`}).join('')}
+ </tbody></table></div>`;
+},
+map(){
+ const ids=S.connected,cur=ids.includes(S.mapSys)?S.mapSys:ids[0],src=SOURCES.find(x=>x.id===cur);
+ const total=ids.reduce((a,id)=>a+MAP[id].length,0);
+ return head(S.mapped?`${total} kinds of personal data across ${ids.length} systems`:'Where your personal data lives','The mapping agent reads metadata and samples inside the network and proposes category, purpose and retention. Nothing is copied out.',act('blue',`data-act="runMap" ${S.scanning?'disabled':''}`,S.scanning?'Mapping…':S.mapped?'Re-run mapping':'Run mapping agent'))+`
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));align-items:start">
+  <div class="grid" style="gap:8px">${ids.map(id=>{const s=SOURCES.find(x=>x.id===id);return `<button class="src ${id===cur?'on':''}" data-msys="${id}"><span class="mono" style="background:${s.c}">${s.n[0]}</span><span><b style="font-weight:500">${s.n}</b><br><span class="lbl">${s.k}</span></span><span class="st lbl" id="st-${id}">${S.mapped?MAP[id].length+' found':''}</span></button>`}).join('')}
+  ${P().nav.includes('sources')?'<a class="lbl" href="#sources" style="padding:6px 4px">+ Connect more sources</a>':''}</div>
+  <div class="card" style="grid-column:span 2;min-width:min(100%,520px)">
+   <h2>${src.n}</h2>
+   ${S.mapped?`<table class="stack"><thead><tr><th>Data</th><th>Category</th><th>People</th><th>Purpose</th><th>Retention</th></tr></thead><tbody>
+   ${MAP[cur].map(r=>`<tr><td>${r[0]}</td><td><span class="pill ${SENS.test(r[1])?'masked':''}">${r[1]}</span></td><td>${r[2]}</td><td>${r[3]}</td><td>${/^(Flag|Needs)/.test(r[4])?`<span class="pill warn">${r[4]}</span>`:r[4]}</td></tr>`).join('')}
+   </tbody></table>`:`<p class="lbl">Run the mapping agent to classify what this system holds.</p>`}
+  </div></div>`;
+},
+guard(){
+ const LG=[...AUD.map(a=>({tm:new Date(a.at).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}),ag:a.ag,u:a.role+' · live',sys:a.sys,data:catList(a.cats),pur:a.pur,d:a.d,why:a.why,live:1,out:'Message text is not stored. Logged: '+catList(a.cats)+'.'})),...LOG],r=LG[S.guardSel]||LG[0],[dv,dw]=decide(S.sim);
+ return head('AI Guard','Every AI request declares a purpose. Data Rex checks it against consent and policy, then allows, masks or blocks it.',act(S.masking?'line':'blue','data-act="mask"',S.masking?'Guard is on · turn off':'Turn on Guard'))+`
+ <div class="grid g4" style="margin-bottom:16px">
+  ${[['Connected AI tools','5'],['Calls today','1,284'],['Masked',S.masking?'141':'0'],['Blocked',S.masking?'23':'0']].map(([a,b])=>`<div class="card"><div class="lbl">${a}</div><div class="big">${b}</div></div>`).join('')}
+ </div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));align-items:start">
+  <div class="card"><h2>Access log</h2>
+   <table class="stack"><thead><tr><th>Time</th><th>AI tool</th><th>Data · purpose</th><th>Decision</th></tr></thead><tbody>
+   ${LG.map((x,i)=>`<tr class="click ${i===S.guardSel?'sel':''}" data-log="${i}" tabindex="0"><td>${x.tm}</td><td>${x.ag}<div class="lbl">${x.u}</div></td><td>${x.data}<div class="lbl">${x.pur}</div></td><td><span class="pill ${S.masking||x.live||x.d==='allowed'?x.d:''}">${S.masking||x.live||x.d==='allowed'?cap(x.d):'Would be '+x.d}</span></td></tr>`).join('')}
+   </tbody></table></div>
+  <div class="grid">
+   <div class="card"><div class="row between"><h2 style="margin:0">${r.ag}</h2><span class="pill ${r.d}">${cap(r.d)}</span></div>
+    <p class="lbl" style="margin:4px 0 12px">${r.tm} · ${r.u} · ${r.sys}</p><p style="margin:0 0 14px">${r.why}</p>
+    <div class="lbl" style="margin-bottom:6px">What the AI tool received</div><pre>${r.out}</pre></div>
+   <div class="card"><h2>Test a request</h2>
+    <div class="grid" style="gap:10px">${sel('simAgent','AI tool',AGENTS,S.sim.agent)}${sel('simData','Data asked for',DATA,S.sim.data)}${sel('simPurp','Declared purpose',PURP,S.sim.purpose)}</div>
+    <div class="verdict ${dv}"><span class="pill ${dv}">${cap(dv)}</span><div style="font-size:14px;margin-top:8px">${esc(dw)}</div></div></div>
+  </div></div>`;
+},
+consent(){
+ const t=S.noticeLang==='ta';
+ return head('Consent ledger','Every person, purpose, notice version and withdrawal. Withdrawing stops AI tools and systems at once and schedules erasure.')+`
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:start">
+  <div class="card" style="grid-column:span 2"><table class="stack"><thead><tr><th>Person</th><th>Purposes</th><th>Notice</th><th></th></tr></thead><tbody>
+  ${PRINC.map(p=>{const w=S.withdrawn.includes(p.id);return `<tr><td>${p.n}<div class="lbl">${p.t} · ${p.id}</div></td><td>${p.p.map(x=>`<span class="pill ${w?'':'ok'}" style="margin:0 4px 4px 0;${w?'text-decoration:line-through':''}">${x}</span>`).join('')}${w?`<div class="lbl" style="color:var(--red)">Withdrawn today. Systems and AI tools stopped; erasure scheduled for ${fmtD(new Date(Date.now()+2*864e5))}.</div>`:''}</td><td>${p.l}, v3<div class="lbl">${p.d}</div></td><td>${w?'<span class="pill bad">Withdrawn</span>':act('line sm',`data-wd="${p.id}"`,'Withdraw')}</td></tr>`}).join('')}
+  </tbody></table></div>
+  <div class="card"><div class="row between" style="margin-bottom:14px"><h2 style="margin:0">Worker notice</h2><div class="seg"><button data-lang="en" class="${t?'':'on'}">English</button><button data-lang="ta" class="${t?'on':''}">தமிழ்</button></div></div>
+   ${t?`<div class="ta"><p style="margin:0 0 10px"><b>${CO()}</b> உங்கள் தனிப்பட்ட தரவை கீழ்க்கண்ட நோக்கங்களுக்கு மட்டுமே பயன்படுத்தும்:</p><ul style="margin:0 0 10px;padding-left:20px"><li>சம்பளம் வழங்குதல்</li><li>EPF / ESI பதிவு</li><li>வருகைப் பதிவு (கைரேகை)</li></ul><p style="margin:0">எப்போது வேண்டுமானாலும் உங்கள் ஒப்புதலைத் திரும்பப் பெறலாம். புகார் இருந்தால் தரவு பாதுகாப்பு வாரியத்தை அணுகலாம்.</p></div>`
+   :`<p style="margin:0 0 10px"><b>${CO()}</b> will use your personal data only for:</p><ul style="margin:0 0 10px;padding-left:20px"><li>Paying your salary</li><li>EPF / ESI filing</li><li>Attendance (fingerprint)</li></ul><p style="margin:0">You can withdraw consent at any time at the HR office or kiosk. You may also complain to the Data Protection Board of India.</p>`}
+   <div class="row between" style="margin-top:16px"><span class="lbl">${S.tamil?'Sent to 1,640 workers by SMS and kiosk':'Tamil version not yet published'}</span>${S.tamil?'<span class="pill ok">Live</span>':act('blue sm','data-act="pubTa"','Publish Tamil notice')}</div>
+   ${t?'<p class="note">Tamil text is a draft; have it reviewed before use.</p>':''}
+  </div></div>`;
+},
+rights(){
+ return head('Rights requests','Access, correction, erasure, grievance and nomination requests, each with its clock. Grievances must be answered within 90 days (Rule 14).')+`
+ <div class="card"><table class="stack"><thead><tr><th>Request</th><th>Type</th><th>Systems</th><th>Days left of 90</th><th></th></tr></thead><tbody>
+ ${RIGHTS.map(x=>{const done=S.rights[x.id],left=90-x.age;return `<tr><td>${x.n}<div class="lbl">${x.id} · ${x.what}</div></td><td><span class="pill">${x.t}</span></td><td>${x.sys}</td><td>${done?'<span class="pill ok">Closed</span>':`<div class="bar ${left<30?'r':''}" style="width:110px;margin:6px 0"><i style="width:${left/90*100}%"></i></div><span class="lbl" style="${left<30?'color:var(--red)':''}">${left} days</span>`}</td><td>${done?'':act('line sm',`data-rr="${x.id}"`,'Resolve with AI draft')}</td></tr>`}).join('')}
+ </tbody></table></div>
+ <p class="note">The AI drafts each reply from the data map and consent ledger; a person approves it before it is sent.</p>`;
+},
+processors(){
+ return head('Data Processors','Every vendor that handles personal data for you, with a contract and a location (Section 8(2)).')+`
+ <div class="card"><table class="stack"><thead><tr><th>Processor</th><th>Data</th><th>Location</th><th>AI</th><th>Contract</th></tr></thead><tbody>
+ ${PROCS.map((p,i)=>{const ok=p.dpa||S.dpa.includes(i);return `<tr><td>${p.n}<div class="lbl">${p.w}</div></td><td>${p.d}</td><td>${p.loc}</td><td>${p.ai}</td><td>${ok?'<span class="pill ok">Signed</span>':act('line sm',`data-dpa="${i}"`,'Send DPDP contract')}</td></tr>`}).join('')}
+ </tbody></table></div>`;
+},
+breach(){
+ const b=S.breach;
+ return head('Breach response','Tell affected people without delay, and send the Data Protection Board a detailed report within 72 hours (Rule 7).',b?act('line','data-act="endDrill"','End drill'):act('blue','data-act="startDrill"','Start a breach drill'))+
+ (b?`<div class="grid g2" style="align-items:start">
+  <div class="card" style="border-color:var(--red)"><div class="lbl">Time left to file the detailed report</div><div class="big clock" id="clock" style="font-size:clamp(34px,6vw,46px);margin:6px 0 12px">72:00:00</div><div class="bar r"><i id="clockBar" style="width:100%"></i></div>
+   <div style="margin-top:18px">${[['Contain: Copilot access to Google Drive revoked',1],['Scope: 312 customer phone numbers, from the data map',1],['Notify affected people by SMS in English and Tamil',1],['Initial intimation to the Board',1],['Detailed report: facts, cause, mitigation, people affected',0],['DPO review and file',0]].map(([x,d])=>`<div class="check"><span class="dot ${d?'y':''}">${d?'✓':''}</span><div>${x}</div></div>`).join('')}</div></div>
+  <div class="card"><h2>Draft report to the Board</h2><pre>Data Fiduciary   ${CO()}
+Detected         ${fmtD(new Date(b))}, ${new Date(b).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}
+Nature           AI assistant exported customer phone
+                 numbers outside consented purpose
+People affected  312 customers (Coimbatore, Tiruppur)
+Data             Names, mobile numbers
+Cause            Copilot connector with broad Drive scope
+Mitigation       Access revoked; Guard policy now blocks
+                 marketing use of service-only contacts
+Notified people  Yes, SMS in English and Tamil
+Contact          Data Protection Officer</pre></div></div>`
+ :`<div class="card"><p style="margin:0">Run a drill to see the clock, the checklist and a report drafted from the data map and AI log.</p></div>`);
+},
+evidence(){
+ return head('Evidence pack','One signed, time-stamped pack for the Data Protection Board, auditors or a large customer’s vendor review.',S.evidence?'<button class="btn line" data-act="copyEv">Copy summary</button>':act('blue','data-act="genEv"','Generate evidence pack'))+`
+ <div class="grid g2" style="align-items:start"><div class="card">
+  ${['Personal data inventory with purposes and retention','Notices and consent records with versions','Rights requests and response times','AI access log, one year','Security safeguards and encryption status','Processor contracts','Breach plan and drill record','Published contact for data questions (Rule 9)'].map(x=>`<div class="check"><span class="dot ${S.evidence?'y':''}">${S.evidence?'✓':''}</span><div>${x}</div></div>`).join('')}
+ </div><div class="card"><div class="lbl">Status</div><div class="big" style="margin:4px 0 10px">${S.evidence?'Ready':'Not generated'}</div><p class="lbl" style="margin:0">${S.evidence?`Generated today for ${CO()}. 41 pages, hash-signed.`:'Built from every other screen, with no extra work for the team.'}</p></div></div>
+ <p class="note">Data Rex produces compliance evidence; it is not legal advice.</p>`;
+},
+rules(){
+ const q=(S.ruleQ||'').toLowerCase();
+ const list=LAW.filter(x=>(S.ruleF==='All'||(S.ruleF==='Rules'?x.src==='r':x.src==='a'))&&(!q||(x.k+x.t+x.w+x.c).toLowerCase().includes(q)));
+ return head('DPDP rules library','The DPDP Act 2023 and the DPDP Rules 2025, each with its start date and the Data Rex control that covers it. Summaries are plain-language; the official text governs.')+`
+ <div class="row" style="margin-bottom:16px"><div class="seg">${['All','Rules','Act'].map(f=>`<button class="${S.ruleF===f?'on':''}" data-rf="${f}">${f==='Act'?'Act sections':f}</button>`).join('')}</div><input type="text" id="ruleQ" placeholder="Search, e.g. breach, children, 90 days" value="${esc(S.ruleQ||'')}" style="max-width:340px" aria-label="Search the rules"></div>
+ <div class="grid" style="gap:12px">${list.map(x=>`<div class="card"><div class="row between" style="align-items:flex-start"><div style="flex:1;min-width:220px"><div class="row" style="gap:8px"><span class="pill ${x.src==='r'?'ok':''}">${x.k}</span><b style="font-weight:600;font-size:15.5px">${x.t}</b></div><p style="margin:10px 0 8px">${x.w}</p><div class="lbl">Starts ${x.from} · Covered by: ${x.c}</div></div><div class="row" style="gap:8px">${P().nav.includes(x.go)?`<a class="btn line sm" href="#${x.go}" style="text-decoration:none;display:inline-flex;align-items:center">Open control</a>`:''}<a class="btn line sm" href="${x.src==='r'?RULES_PDF:ACT_PDF}" style="text-decoration:none;display:inline-flex;align-items:center">Official text</a></div></div></div>`).join('')||'<p class="lbl">Nothing matches that search.</p>'}</div>
+ <p class="note">Sources: <a href="${RULES_PDF}">DPDP Rules, 2025 (MeitY)</a> · <a href="${ACT_PDF}">DPDP Act, 2023 (MeitY)</a>. Have a privacy lawyer confirm how each duty applies to your company.</p>`;
+},
+admin(){
+ if(!OWNER)return `<div class="lock"><div class="mono" style="background:var(--ink);color:var(--bg);margin:0 auto 18px;width:52px;height:52px">✱</div><h1 style="font-size:28px;margin:0 0 8px;font-weight:700">Admin is limited to the owner</h1><p class="lbl" style="font-size:15px">Only the person who owns this Data Rex workspace can open admin settings.</p><a class="btn line" href="#overview" style="display:inline-flex;align-items:center;text-decoration:none;margin-top:10px">Back to console</a></div>`;
+ const c=client();
+ return head('Admin','Only you can see and change this. Choose which client the demo shows, hide modules, and reset the demo before a meeting.','<span class="pill ok">Owner</span>')+`
+ <div class="grid g2" style="align-items:start">
+  <div class="card"><h2>Client tenants</h2>
+   <table class="stack"><thead><tr><th>Company</th><th>Tenant ID</th><th></th></tr></thead><tbody>${CFG.clients.map(x=>`<tr><td><b style="font-weight:500">${esc(x.name)}</b><div class="lbl">${esc(x.industry)} · ${esc(x.people)} people</div></td><td>${esc(x.tenant||x.id)}</td><td style="text-align:right">${x.id===CFG.active?'<span class="pill ok">Showing</span>':`<button class="btn line sm" data-cl="${esc(x.id)}">Show</button>`} ${CFG.clients.length>1?`<button class="btn line sm" data-rm="${esc(x.id)}" aria-label="Remove ${esc(x.name)}">Remove</button>`:''}</td></tr>`).join('')}</tbody></table>
+   <form id="addCl" class="grid" style="gap:10px;margin-top:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+    <div><label for="nName">Company name</label><input type="text" id="nName" required maxlength="60"></div>
+    <div><label for="nInd">Industry</label><input type="text" id="nInd" maxlength="40" placeholder="Textiles"></div>
+    <div><label for="nPpl">People</label><input type="text" id="nPpl" maxlength="10" placeholder="1,200"></div>
+    <div style="align-self:end"><button class="btn" type="submit">Add client</button></div>
+   </form></div>
+  <div class="grid">
+   <div class="card"><h2>Modules shown to clients</h2>
+    ${NAV.filter(n=>n[0]&&n[0]!=='overview').map(([id,l])=>`<label style="display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);min-height:40px"><input type="checkbox" data-hide="${id}" ${CFG.hide.includes(id)?'':'checked'} style="width:18px;height:18px"> ${l}</label>`).join('')}</div>
+   <div class="card"><h2>Before a meeting</h2><p class="lbl" style="margin:0 0 12px">Reset scores, connections and drills so the client sees the story from the start.</p><button class="btn line" data-act="reset">Reset demo for ${esc(c.name)}</button></div>
+  </div>
+  <div class="card" style="grid-column:1/-1"><h2>Admin activity</h2>${CFG.log.length?`<table class="stack"><thead><tr><th>When</th><th>Action</th></tr></thead><tbody>${CFG.log.slice(0,12).map(l=>`<tr><td>${esc(l.t)}</td><td>${esc(l.a)}</td></tr>`).join('')}</tbody></table>`:'<p class="lbl" style="margin:0">No admin changes yet.</p>'}
+  <p class="note">${DB?'Settings are saved to this workspace. Only the owner can change them; everyone you share the demo with sees the client you pick.':'Saving is unavailable in this view, so changes last only until reload.'}</p></div>
+ </div>`;
+}};
+
+/* ================= connect wizard ================= */
+function wizard(){
+ if(!W){$('#modal').innerHTML='';return}
+ const s=SOURCES.find(x=>x.id===W.src),tok='DR-'+W.tok,link=`https://setup.datarex.example/${tok.toLowerCase()}`;
+ let body='';
+ if(W.step===0)body=`<h2 style="font-size:19px">Who is setting this up?</h2>
+  <button class="opt ${W.who==='me'?'on':''}" data-who="me"><span class="dot ${W.who==='me'?'y':''}"></span><span><b>I’ll do it now</b><span class="lbl">You have the access, or you are sitting with their IT team.</span></span></button>
+  <button class="opt ${W.who==='it'?'on':''}" data-who="it"><span class="dot ${W.who==='it'?'y':''}"></span><span><b>Send to ${CO()}’s IT support</b><span class="lbl">They get a link with these exact steps, signing in with the Client IT support role.</span></span></button>`;
+ else if(W.step===1&&W.who==='it')body=`<h2 style="font-size:19px">Setup link for IT support</h2><p class="lbl">Valid for 7 days. It opens only the ${s.n} setup; the IT person never sees other data.</p>
+  <div class="copyrow"><pre>${link}</pre><button class="btn line sm" data-copy="${link}">Copy</button></div>
+  <p class="lbl" style="margin-top:14px">It will show here as connected once they finish.</p>`;
+ else if(W.step===1&&s.m==='oauth')body=`<h2 style="font-size:19px">Sign in to ${s.n}</h2><p class="lbl">An administrator signs in once and approves these read-only permissions:</p>
+  <div class="card" style="background:var(--soft);border:0">${['Read user and employee directory (metadata)','Read file and field names','Read 1% samples to classify data','No write, delete or send permissions'].map((x,i)=>`<div class="check"><span class="dot ${i<3?'y':''}">${i<3?'✓':'✕'}</span><div>${x}</div></div>`).join('')}</div>
+  <button class="btn blue full" style="margin-top:16px" data-act="wNext">Sign in with ${s.n.split(' ')[0]}</button>`;
+ else if(W.step===1&&s.m==='apikey')body=`<h2 style="font-size:19px">Add a read-only API key</h2><p class="lbl">In the ${s.n} dashboard, create a key with reporting or read-only access only. Data Rex refuses keys that can create payments or refunds.</p>
+  <form data-form="apikey"><div class="field"><label for="kId">Key ID</label><input type="text" id="kId" placeholder="${s.id==='razorpay'?'rzp_live_…':'Key ID'}" autocomplete="off" required></div>
+  <div class="field"><label for="kSec">Key secret</label><input type="password" id="kSec" autocomplete="off" required></div>
+  <p class="lbl">Stored encrypted with your tenant’s key. Demo only: nothing is sent or saved.</p>
+  <button class="btn blue full" type="submit">Connect and verify</button></form>`;
+ else if(W.step===1&&s.m==='bridge'){const cmd=W.os==='win'?`msiexec /i DataRexBridge.msi TOKEN=${tok} SOURCE=${s.id} MODE=readonly /qn`:`curl -fsSL https://get.datarex.example/bridge | sudo sh -s -- --token ${tok} --source ${s.id} --read-only`;
+  body=`<h2 style="font-size:19px">Install the Data Rex Bridge</h2><p class="lbl">Run one command on any machine that can reach ${s.n}. It connects outbound only, over TLS 1.3, so no ports are opened.</p>
+  <div class="seg" style="margin-bottom:10px"><button class="${W.os==='win'?'on':''}" data-os="win">Windows</button><button class="${W.os==='lin'?'on':''}" data-os="lin">Linux</button></div>
+  <div class="copyrow"><pre>${esc(cmd)}</pre><button class="btn line sm" data-copy="${esc(cmd)}">Copy</button></div>
+  <p class="lbl" style="margin-top:12px">${s.id==='tally'?'For Tally, turn on ODBC (port 9000) under F1 › Settings › Connectivity first.':s.id==='sql'?'Create a login with db_datareader only; the bridge refuses any account that can write.':'The bridge uses a read-only service account you create for it.'}</p>
+  <button class="btn blue full" style="margin-top:10px" data-act="wNext">I’ve run it</button>`}
+ else if(W.step===1)body=`<h2 style="font-size:19px">Upload a file</h2><p class="lbl">CSV or Excel. Data Rex reads the column names and a sample, and you declare the purpose.</p>
+  <label for="wFile">File</label><input id="wFile" type="file" accept=".csv,.xlsx,.xls" style="margin-bottom:14px">
+  <button class="btn blue full" data-act="wNext">Upload and verify</button>`;
+ else body=`<h2 style="font-size:19px">${W.done?`${s.n} is connected`:'Verifying connection'}</h2>
+  ${['Reached '+s.n,s.m==='apikey'?'Key is read-only (payment and refund calls refused)':'Account is read-only (write test refused)','Encrypted with TLS 1.3','Only metadata and samples leave the source','First mapping run scheduled'].map((x,i)=>`<div class="check"><span class="dot ${i<W.v?'y':''}">${i<W.v?'✓':''}</span><div style="${i<W.v?'':'color:var(--mute)'}">${x}</div></div>`).join('')}
+  ${W.done?`<button class="btn blue full" style="margin-top:14px" data-act="wClose">Done</button>`:''}`;
+ const foot=W.step===0?`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn" data-act="wNext" ${W.who?'':'disabled'}>Continue</button></div>`:(W.step===1&&W.who==='it')?`<div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn line" data-act="wBack">Back</button><button class="btn" data-act="wClose">Done</button></div>`:'';
+ $('#modal').innerHTML=`<div class="modal" data-act="wBg"><div class="box" role="dialog" aria-modal="true" aria-label="Connect ${s.n}">
+  <div class="row between"><div class="row"><span class="mono" style="background:${s.c}">${s.n[0]}</span><b style="font-size:17px">Connect ${s.n}</b></div><button class="btn line sm" data-act="wClose">Close</button></div>
+  <div class="prog">${[0,1,2].map(i=>`<i class="${i<=W.step?'on':''}"></i>`).join('')}</div>${body}${foot}</div></div>`;
+}
+function verify(){W.v=0;W.done=false;wizard();const go=()=>{if(!W)return;W.v++;if(W.v>=5){W.done=true;if(!S.connected.includes(W.src))S.connected.push(W.src);S.mapped=false;render();toast(SOURCES.find(x=>x.id===W.src).n+' connected, read-only verified')}wizard();if(W.v<5)setTimeout(go,420)};setTimeout(go,420)}
+
+/* ================= help drawer and tour ================= */
+/* ================= PII engine ================= */
+
+const VD = [[0,1,2,3,4,5,6,7,8,9],[1,2,3,4,0,6,7,8,9,5],[2,3,4,0,1,7,8,9,5,6],[3,4,0,1,2,8,9,5,6,7],[4,0,1,2,3,9,5,6,7,8],[5,9,8,7,6,0,4,3,2,1],[6,5,9,8,7,1,0,4,3,2],[7,6,5,9,8,2,1,0,4,3],[8,7,6,5,9,3,2,1,0,4],[9,8,7,6,5,4,3,2,1,0]];
+const VP = [[0,1,2,3,4,5,6,7,8,9],[1,5,7,6,2,8,3,0,9,4],[5,8,0,3,7,9,6,1,4,2],[8,9,1,6,0,4,3,5,2,7],[9,4,5,3,1,2,6,8,7,0],[4,2,8,6,5,7,3,9,0,1],[2,7,9,3,8,0,6,4,1,5],[7,0,4,6,9,1,3,2,5,8]];
+function verhoeff(num) {
+  let c = 0;
+  const d = num.split('').reverse().map(Number);
+  for (let i = 0; i < d.length; i++) c = VD[c][VP[i % 8][d[i]]];
+  return c === 0;
+}
+function luhn(num) {
+  let sum = 0, alt = false;
+  for (let i = num.length - 1; i >= 0; i--) {
+    let n = +num[i];
+    if (alt) { n *= 2; if (n > 9) n -= 9; }
+    sum += n; alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+const CATEGORIES = {
+  aadhaar: 'Aadhaar number',
+  card: 'Card number',
+  gstin: 'GSTIN',
+  pan: 'PAN',
+  ifsc: 'IFSC code',
+  email: 'Email address',
+  upi: 'UPI ID',
+  phone: 'Mobile number',
+  bank: 'Bank account number',
+  name: 'Person name',
+  health: 'Health information'
+};
+
+const HEALTH = /\b(diabet\w*|hypertension|HIV|AIDS|cancer|tumou?r|tuberculosis|TB|pregnan\w*|asthma|hepatitis|dialysis|chemotherapy|depression|epilep\w*|blood pressure|cardiac|stroke|covid[- ]?19)\b/gi;
+
+const DETECTORS = [
+  ['card', /\b(?:\d[ -]?){13,19}\b/g, v => { const d = v.replace(/\D/g, ''); return d.length >= 13 && d.length <= 19 && luhn(d) && !/^[2-9]\d{11}$/.test(d); }],
+  ['aadhaar', /\b[2-9]\d{3}[ -]?\d{4}[ -]?\d{4}\b/g, v => verhoeff(v.replace(/\D/g, ''))],
+  ['gstin', /\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b/g],
+  ['pan', /\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b/g],
+  ['ifsc', /\b[A-Z]{4}0[A-Z0-9]{6}\b/g],
+  ['email', /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b/g],
+  ['upi', /\b[\w.-]{2,}@[a-zA-Z]{2,}\b(?!\.)/g],
+  ['phone', /(?:\+91[ -]?|\b0)?\b[6-9]\d{4}[ -]?\d{5}\b/g],
+  ['phone', /\b0\d{2,4}[ -]\d{6,8}\b/g],
+  ['bank', /\b\d{9,18}\b/g, (v, text, i) => /(a\/c|acct|account|bank|a\/c no)[^\n]{0,25}$/i.test(text.slice(Math.max(0, i - 30), i))],
+  ['health', HEALTH]
+];
+
+function nameRanges(text, knownNames) {
+  const out = [];
+  const titled = /\b(?:Mr|Ms|Mrs|Dr|Shri|Smt|Thiru|Tmt|Selvi)\.?\s+([A-Z][a-z]+(?:\s+[A-Z]\.?(?![a-z]))?(?:\s+[A-Z][a-z]+)?)/g;
+  let m;
+  while ((m = titled.exec(text))) out.push([m.index, m.index + m[0].length, m[0]]);
+  for (const n of knownNames || []) {
+    if (!n || n.length < 3) continue;
+    const re = new RegExp('\\b' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'g');
+    while ((m = re.exec(text))) out.push([m.index, m.index + m[0].length, m[0]]);
+  }
+  return out;
+}
+
+function detect(text, opts = {}) {
+  const taken = [];
+  const hits = [];
+  const free = (a, b) => !taken.some(([x, y]) => a < y && b > x);
+  const add = (cat, a, b, v) => { if (free(a, b)) { taken.push([a, b]); hits.push({ cat, start: a, end: b, value: v }); } };
+  for (const [cat, re, ok] of DETECTORS) {
+    re.lastIndex = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      const v = m[0].trim();
+      const a = m.index + m[0].indexOf(v);
+      if (!ok || ok(v, text, a)) add(cat, a, a + v.length, v);
+    }
+    if (cat === 'bank') for (const [a, b, v] of nameRanges(text, opts.knownNames)) add('name', a, b, v);
+  }
+  return hits.sort((x, y) => x.start - y.start);
+}
+
+function protect(text, policy = {}, opts = {}) {
+  const hits = detect(text, opts);
+  const blocked = [...new Set(hits.filter(h => (policy[h.cat] || 'mask') === 'block').map(h => h.cat))];
+  const counts = {};
+  const vault = {};
+  const seen = {};
+  let out = '', pos = 0;
+  for (const h of hits) {
+    const act = policy[h.cat] || 'mask';
+    counts[h.cat] = (counts[h.cat] || 0) + 1;
+    out += text.slice(pos, h.start);
+    if (act === 'allow') out += h.value;
+    else {
+      const key = h.cat + '|' + h.value;
+      if (!seen[key]) { const n = Object.keys(vault).filter(t => t.startsWith('[' + h.cat.toUpperCase() + '_')).length + 1; seen[key] = '[' + h.cat.toUpperCase() + '_' + n + ']'; vault[seen[key]] = h.value; }
+      out += seen[key];
+    }
+    pos = h.end;
+  }
+  out += text.slice(pos);
+  return { decision: blocked.length ? 'blocked' : hits.some(h => (policy[h.cat] || 'mask') === 'mask') ? 'masked' : 'allowed', blocked, counts, masked: out, vault, hits };
+}
+
+function restore(answer, vault) {
+  return answer.replace(/\[([A-Z]+)_(\d+)\]/g, t => (t in vault ? vault[t] : t));
+}
+
+const TEMPLATES = {
+  manufacturing: { label: 'Manufacturing workforce', policy: { aadhaar: 'block', card: 'block', pan: 'mask', phone: 'mask', email: 'mask', upi: 'mask', bank: 'mask', ifsc: 'mask', gstin: 'allow', name: 'mask', health: 'block' } },
+  hospital: { label: 'Hospital and clinic', policy: { aadhaar: 'block', card: 'block', pan: 'mask', phone: 'mask', email: 'mask', upi: 'mask', bank: 'mask', ifsc: 'mask', gstin: 'allow', name: 'mask', health: 'allow' } },
+  payments: { label: 'Payments and D2C', policy: { aadhaar: 'block', card: 'block', pan: 'mask', phone: 'mask', email: 'mask', upi: 'mask', bank: 'mask', ifsc: 'allow', gstin: 'allow', name: 'mask', health: 'block' } },
+  education: { label: 'College and school', policy: { aadhaar: 'block', card: 'block', pan: 'mask', phone: 'mask', email: 'mask', upi: 'mask', bank: 'mask', ifsc: 'mask', gstin: 'allow', name: 'mask', health: 'block' } },
+  itservices: { label: 'IT services', policy: { aadhaar: 'block', card: 'block', pan: 'mask', phone: 'mask', email: 'mask', upi: 'mask', bank: 'mask', ifsc: 'mask', gstin: 'mask', name: 'mask', health: 'mask' } }
+};
+
+/* ================= AI connections, secure chat, workspace ================= */
+const PROVIDERS={
+ claude:{n:'Claude',by:'Anthropic',c:'#d97757',regions:['Anthropic API','Claude on Amazon Bedrock, Mumbai'],models:['Claude Sonnet','Claude Opus','Claude Haiku'],auth:['API key held in your secrets vault'],cred:'Secret reference',ph:'vault://datarex/anthropic-key',note:'Live in this demo.'},
+ bedrock:{n:'Amazon Bedrock',by:'AWS',c:'#ff9900',regions:['ap-south-1 (Mumbai)','ap-south-2 (Hyderabad)'],models:['Claude on Bedrock','Amazon Nova','Llama on Bedrock'],auth:['Cross-account IAM role','IAM role over PrivateLink'],cred:'IAM role ARN',ph:'arn:aws:iam::123456789012:role/DataRexGateway',note:'Calls run inside your own AWS account. AWS states Bedrock does not use prompts to train models.'},
+ gemini:{n:'Gemini',by:'Google Cloud Vertex AI',c:'#4285f4',regions:['asia-south1 (Mumbai)','asia-south2 (Delhi)'],models:['Gemini Pro','Gemini Flash'],auth:['Service account with workload identity'],cred:'Service account email',ph:'datarex-gw@your-project.iam.gserviceaccount.com',note:'Calls run in your own Google Cloud project.'},
+ codex:{n:'Codex and GPT',by:'OpenAI or Azure OpenAI',c:'#10a37f',regions:['OpenAI API','Azure OpenAI, India region'],models:['Codex (coding agent)','GPT'],auth:['API key held in your secrets vault','Azure managed identity'],cred:'Secret reference',ph:'vault://datarex/openai-key',note:'For Codex, Data Rex also strips passwords and keys from code before it is sent.'}
+};
+const PURPOSES=['HR query','Payroll processing','Customer support','Payment reconciliation','Clinical summary','Code assistance','Marketing campaign','Not declared'];
+const EXAMPLES={
+ 'HR':{p:'HR query',t:'Draft a polite letter to Mr. Muthukumar R (mobile 98431 22345, PAN ABCPK1234D) confirming his overtime of 14.5 hours will be paid to bank a/c 50100234567812, IFSC HDFC0001234.'},
+ 'Payments':{p:'Payment reconciliation',t:'Deepa N paid ₹12,400 by UPI deepa.n@oksbi but the order shows unpaid. Her email is deepa.n@gmail.com. Write a short note to the finance team on what to check.'},
+ 'Hospital':{p:'Clinical summary',t:'Summarise for the ward round: Mrs. Lakshmi Venkat, 58, phone 0422-2345678, admitted with uncontrolled diabetes and high blood pressure; started insulin, sugars improving.'},
+ 'Aadhaar':{p:'HR query',t:'Check whether the contract worker Karthik S with Aadhaar 2345 6789 0124 is eligible for ESI this month.'},
+ 'Code':{p:'Code assistance',t:'Fix this function: def send_otp(): phone = "9876543210"; email = "ravi.m@kovaipumps.in"; print("sending")'}
+};
+const TPL=TEMPLATES;
+const tk=()=>(S.auth?.tenant||client().tenant||'demo');
+const defTC=()=>({providers:{claude:{on:true,region:PROVIDERS.claude.regions[0],model:'Claude Sonnet',auth:PROVIDERS.claude.auth[0],cred:'',zdr:true,india:false},bedrock:{on:true,region:PROVIDERS.bedrock.regions[0],model:'Claude on Bedrock',auth:PROVIDERS.bedrock.auth[0],cred:'arn:aws:iam::123456789012:role/DataRexGateway',zdr:true,india:true},gemini:{on:false,region:PROVIDERS.gemini.regions[0],model:'Gemini Pro',auth:PROVIDERS.gemini.auth[0],cred:'',zdr:true,india:true},codex:{on:false,region:PROVIDERS.codex.regions[0],model:'Codex (coding agent)',auth:PROVIDERS.codex.auth[0],cred:'',zdr:true,india:false}},ws:{template:'manufacturing',policy:{...TPL.manufacturing.policy},residency:'India only',keys:'Customer-managed key (BYOK)',deploy:'Data Rex cloud, India region',retention:'1 year'}});
+const TC={};
+const tc=()=>TC[tk()]||(TC[tk()]=defTC());
+let AUD=[],CHAT={provider:'claude',purpose:'HR query',text:EXAMPLES.HR.t,busy:false,res:null,raw:false},PM=null,tcUnsub=null,tcFor='';
+const known=()=>PRINC.map(p=>p.n).concat(RIGHTS.map(r=>r.n.replace(/\s*\(.*\)$/,'')));
+function saveTC(msg){if(LIVE&&S.auth?.live){if(RO())return;return liveSave(msg)}if(RO())return;if(!DB||!OWNER){toast(msg+' (kept for this session; only the owner can save)');render();return}DB.doc('tenants/'+tk()).set(JSON.parse(JSON.stringify(tc()))).then(()=>toast(msg+' and saved'),()=>toast('Could not save. Only the owner can change workspace settings.'));render()}
+function watchTenant(){if(LIVE)return;if(!DB||tcFor===tk())return;tcFor=tk();try{tcUnsub?.()}catch(e){}
+ try{audUnsub?.()}catch(e){}AUD=[];watchAudit();
+ try{tcUnsub=DB.doc('tenants/'+tk()).onSnapshot(s=>{if(s.exists){const d=s.data();if(d&&d.providers&&d.ws){TC[tk()]=JSON.parse(JSON.stringify(d));if(!document.activeElement?.closest?.('.modal,form,textarea'))render()}}},()=>{})}catch(e){}}
+function logAudit(entry){if(LIVE)return;const e={...entry,tenant:tk(),at:Date.now(),role:P().n};AUD.unshift(e);if(!DB)return;const id='a'+e.at.toString(36)+Math.random().toString(36).slice(2,6);DB.doc('audit/'+id).set(e).catch(()=>{})}
+let audUnsub=null;
+function watchAudit(){if(!DB)return;try{audUnsub=DB.collection('audit').where('tenant','==',tk()).onSnapshot(q=>{const rows=q.docs.map(d=>d.data()).filter(x=>x&&x.tenant===tk());rows.sort((a,b)=>b.at-a.at);if(rows.length)AUD=rows.slice(0,40);if(['guard','secure'].includes(route())&&!document.activeElement?.closest?.('textarea'))render()},()=>{})}catch(e){}}
+const catList=c=>Object.entries(c||{}).map(([k,n])=>`${CATEGORIES[k]||k}${n>1?' ×'+n:''}`).join(', ')||'No personal data';
+function marked(text,vault){let h=esc(text);for(const[t,v]of Object.entries(vault||{})){h=h.split(esc(v)).join(`<mark title="${esc(t)}">${esc(v)}</mark>`)}return h}
+/* ================= live mode (Supabase) =================
+   Runs only when the page is hosted outside claude.ai (for example on GitHub Pages).
+   Sign-in, two-factor, workspace policy, AI connections, Secure AI chat and the AI audit log use the real backend. */
+const SB_URL='https://kxoyzvithebegrggsnyi.supabase.co',SB_KEY='sb_publishable_0zluTZGfPGkRf790dyr94g_trUtNYUp';
+const LIVE=!window.claude&&/^https?:$/.test(location.protocol)&&!!window.supabase;
+const sb=LIVE?window.supabase.createClient(SB_URL,SB_KEY):null;
+const ROLE2P={owner:'dpo',dpo:'dpo',it:'it',hr:'hr',exec:'exec',auditor:'auditor',clientit:'clientit'};
+const ROLEN={owner:'Owner',dpo:'Data Protection Officer',it:'IT / CISO',hr:'HR',exec:'CEO / Board',auditor:'Auditor',clientit:'Client IT support'};
+const RET=d=>d>=730?'2 years':'1 year';
+let LV={busy:false,info:'',signup:false,qr:null,factor:null,row:null,role:null,missing:false};
+function lvErr(e){const m=e?.message||String(e||'');if(/Invalid login/i.test(m))return'That email and password do not match.';if(/Email not confirmed/i.test(m))return'Confirm your email first. Open the link we sent you, then sign in.';if(/row-level security|permission/i.test(m))return'Your role cannot change this.';return m||'Something went wrong. Try again.'}
+function liveStep(b){
+ const busy=LV.busy?'disabled':'';
+ if(L.step===0)return b.replace(/<p class="lbl" style="margin-top:16px">Demo tenants:[\s\S]*$/,`<p class="lbl" style="margin-top:16px">Live workspace. Demo tenant: <a href="#signin" data-tenant="kovai-pumps">kovai-pumps</a></p>`);
+ if(L.step===1)return `<h1>${LV.signup?'Create your account':'Welcome back'}</h1><p class="lbl" style="margin:0 0 20px">Tenant <b>${esc(L.tenant)}</b> · <a href="#signin" data-act="lBack">change</a></p>
+  <form data-form="pw"><div class="field"><label for="lEmail">Work email</label><input type="email" id="lEmail" autocomplete="username" placeholder="name@company.in" value="${esc(L.email)}" required></div>
+  <div class="field"><label for="lPw">Password</label><input type="password" id="lPw" autocomplete="${LV.signup?'new-password':'current-password'}" required minlength="8"></div>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}${LV.info?`<p class="lbl" style="color:var(--ink)">${esc(LV.info)}</p>`:''}
+  <button class="btn blue full" type="submit" ${busy}>${LV.busy?'Please wait…':LV.signup?'Create account':'Sign in'}</button></form>
+  <p class="lbl" style="margin-top:14px">${LV.signup?'Already have an account? <a href="#signin" data-act="lvMode">Sign in</a>':'New to Data Rex? <a href="#signin" data-act="lvMode">Create an account</a>'} · <a href="#signin" data-act="lvReset">Forgot password</a></p>`;
+ if(L.step===2)return LV.qr?`<h1>Set up your authenticator</h1><p class="lbl" style="margin:0 0 14px">Scan this with Microsoft Authenticator, Google Authenticator or any TOTP app, then enter the 6-digit code it shows.</p>
+  <div style="background:#fff;border-radius:12px;padding:10px;width:max-content;margin:0 auto 12px"><img alt="QR code for your authenticator app" src="${esc(LV.qr.qr)}" width="180" height="180"></div>
+  <p class="lbl" style="margin:0 0 12px;overflow-wrap:anywhere">Can’t scan? Enter this key: <b>${esc(LV.qr.secret)}</b></p>
+  <form data-form="code"><div class="otp">${[0,1,2,3,4,5].map(i=>`<input type="text" inputmode="numeric" maxlength="1" id="otp${i}" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}<button class="btn blue full" type="submit" style="margin-top:16px" ${busy}>Verify and turn on</button></form>`
+  :`<h1>Two-step verification</h1><p class="lbl" style="margin:0 0 18px">Protect this account with an authenticator app. After this, every sign-in asks for a 6-digit code.</p>
+  <button class="opt on" data-act="lvEnroll"><span class="dot y"></span><span><b>Authenticator app</b><span class="lbl">Microsoft Authenticator, Google Authenticator or any TOTP app</span></span></button>
+  <p class="lbl">SMS, email codes and passkeys are planned for the paid plan.</p>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}
+  <button class="btn blue full" data-act="lvEnroll" ${busy}>Set up authenticator</button><p class="lbl" style="margin-top:14px"><a href="#signin" data-act="lvSkip">Skip for now</a> (demo workspaces only)</p>`;
+ if(L.step===3)return `<h1>Enter the 6-digit code</h1><p class="lbl" style="margin:0 0 18px">Open your authenticator app and enter the code for Data Rex.</p>
+  <form data-form="code"><div class="otp">${[0,1,2,3,4,5].map(i=>`<input type="text" inputmode="numeric" maxlength="1" id="otp${i}" aria-label="Digit ${i+1}" autocomplete="${i?'off':'one-time-code'}">`).join('')}</div>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}<button class="btn blue full" type="submit" style="margin-top:16px" ${busy}>Verify</button></form>`;
+ if(L.step===5)return `<h1>No access to ${esc(L.tenant)}</h1><p class="lbl" style="margin:0 0 18px">You are signed in as <b>${esc(L.email)}</b>, but you are not a member of this workspace. Ask its owner to add you, or create a new workspace with this ID.</p>
+  ${L.err?`<p class="lbl" style="color:var(--red)">${esc(L.err)}</p>`:''}
+  <button class="btn blue full" data-act="lvCreate" ${busy}>Create workspace “${esc(L.tenant)}”</button><p class="lbl" style="margin-top:14px"><a href="#signin" data-act="signout">Use another account</a></p>`;
+ return b;
+}
+async function lvRun(fn){LV.busy=true;L.err='';render();try{await fn()}catch(e){L.err=lvErr(e)}LV.busy=false;render()}
+function liveAuth(email,pw){return lvRun(async()=>{
+ L.email=email;LV.info='';
+ if(LV.signup){const{data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+  if(!data.session){LV.signup=false;LV.info='Check your inbox and open the confirmation link, then sign in here.';return}}
+ else{const{error}=await sb.auth.signInWithPassword({email,password:pw});if(error)throw error}
+ await liveAfterPassword()})}
+async function liveAfterPassword(){
+ const{data:f}=await sb.auth.mfa.listFactors();const t=(f?.totp||[]).find(x=>x.status==='verified');
+ if(t){LV.factor=t.id;L.step=3}else{LV.qr=null;L.step=2}}
+function liveEnroll(){return lvRun(async()=>{
+ const{data:f}=await sb.auth.mfa.listFactors();for(const x of (f?.all||[]).filter(x=>x.status!=='verified'))await sb.auth.mfa.unenroll({factorId:x.id});
+ const{data,error}=await sb.auth.mfa.enroll({factorType:'totp',friendlyName:'Data Rex '+Date.now().toString(36)});if(error)throw error;
+ LV.factor=data.id;LV.qr={qr:data.totp.qr_code,secret:data.totp.secret};setTimeout(()=>$('#otp0')?.focus(),50)})}
+function liveVerify(code){return lvRun(async()=>{
+ const{error}=await sb.auth.mfa.challengeAndVerify({factorId:LV.factor,code});if(error)throw new Error('That code did not work. Check the time on your phone and try the newest code.');
+ LV.qr=null;await liveEnter('totp')})}
+async function liveEnter(mfa){
+ const{data:u}=await sb.auth.getUser();L.email=u?.user?.email||L.email;
+ const{data:row,error}=await sb.from('tenants').select('*').eq('slug',L.tenant).maybeSingle();if(error)throw error;
+ if(!row){L.step=5;return}
+ const{data:m}=await sb.from('memberships').select('role').eq('tenant_id',row.id).eq('user_id',u.user.id).maybeSingle();
+ LV.row=row;LV.role=m?.role||'auditor';
+ LT={id:'live',name:row.name,industry:row.industry||'—',people:row.people?Number(row.people).toLocaleString('en-IN'):'—',tenant:row.slug};
+ S.persona=ROLE2P[LV.role]||'auditor';S.auth={tenant:row.slug,email:L.email,mfa,live:1};L.step=0;
+ await liveLoad();toast('Signed in as '+ROLEN[LV.role]);go(P().nav[0]);
+}
+async function liveLoad(){
+ const id=LV.row.id,t=defTC();
+ const[{data:pol},{data:prov}]=await Promise.all([sb.from('policies').select('*').eq('tenant_id',id).maybeSingle(),sb.from('ai_providers').select('*').eq('tenant_id',id)]);
+ for(const k of Object.keys(t.providers))t.providers[k].on=false;
+ for(const p of prov||[]){const s=t.providers[p.provider];if(!s)continue;Object.assign(s,{on:p.enabled,region:p.region,model:p.model_id,cred:p.credential_ref||'',zdr:p.require_zero_retention,india:p.india_only})}
+ if(pol){t.ws.template=pol.template;t.ws.policy={...pol.rules}}
+ Object.assign(t.ws,{residency:LV.row.residency,keys:LV.row.key_mode,deploy:LV.row.deployment,retention:RET(LV.row.log_retention_days)});
+ TC[tk()]=t;await liveAudit();
+}
+async function liveAudit(){
+ const{data}=await sb.from('audit_log').select('*').eq('tenant_id',LV.row.id).order('at',{ascending:false}).limit(40);
+ AUD=(data||[]).map(a=>({ag:(PROVIDERS[a.provider]?.n||a.provider||'AI')+' · '+(a.model_id||''),sys:'Secure AI chat',pur:a.purpose,d:a.decision,cats:a.categories,why:a.reason,at:Date.parse(a.at),role:ROLEN[a.role]||a.role||'',tenant:tk()}));
+}
+async function liveSave(msg){
+ const id=LV.row.id,c=tc();render();
+ try{
+  if(['owner','dpo'].includes(LV.role)){
+   let r=await sb.from('policies').upsert({tenant_id:id,template:c.ws.template,rules:c.ws.policy,updated_at:new Date().toISOString(),updated_by:(await sb.auth.getUser()).data.user.id});if(r.error)throw r.error;
+   r=await sb.from('tenants').update({residency:c.ws.residency,key_mode:c.ws.keys,deployment:c.ws.deploy,log_retention_days:c.ws.retention==='2 years'?730:365}).eq('id',id);if(r.error)throw r.error}
+  if(['owner','dpo','it'].includes(LV.role)){
+   const rows=Object.entries(c.providers).filter(([k,s])=>s.on||s.cred).map(([k,s])=>({tenant_id:id,provider:k,enabled:!!s.on,region:s.region,model_id:s.model,credential_ref:s.cred||null,require_zero_retention:!!s.zdr,india_only:!!s.india,updated_at:new Date().toISOString()}));
+   const r=await sb.from('ai_providers').upsert(rows,{onConflict:'tenant_id,provider'});if(r.error)throw r.error}
+  if(!['owner','dpo','it'].includes(LV.role)){toast('Your role cannot change workspace settings');await liveLoad();render();return}
+  toast(msg+' and saved')}catch(e){toast('Not saved: '+lvErr(e));await liveLoad();render()}
+}
+async function liveChat(){
+ const pol=tc().ws.policy,prov=CHAT.provider,cfg=tc().providers[prov];
+ const r=protect(CHAT.text,pol,{knownNames:known()});
+ const base={provider:prov,region:cfg.region,model:cfg.model,purpose:CHAT.purpose,counts:r.counts,vault:r.vault,masked:r.masked};
+ CHAT.busy=true;CHAT.res=null;render();
+ try{
+  const{data,error}=await sb.functions.invoke('ai-gateway',{body:{tenant_id:LV.row.id,provider:prov,purpose:CHAT.purpose,message:CHAT.text}});
+  if(error){let m=error.message;try{m=(await error.context.json()).error||m}catch(e){}throw new Error(m)}
+  if(data.decision==='blocked')CHAT.res={...base,counts:data.categories,decision:'blocked',why:data.reason};
+  else CHAT.res={...base,counts:data.categories,masked:data.sent,decision:data.decision,
+   why:data.dry_run?'Checked and masked by the live gateway. No AI key is connected to this workspace yet, so nothing was sent to the AI (dry run). The decision is in the audit log.':`Checked and masked by the live gateway. Purpose “${CHAT.purpose}” recorded.`,
+   ...(data.dry_run?{dry:1}:{answer:data.answer,restored:data.restored})};
+ }catch(e){CHAT.res={...base,decision:r.decision,why:'The gateway did not answer: '+(e?.message||'unknown error')}}
+ CHAT.busy=false;await liveAudit().catch(()=>{});render();
+}
+function liveCreate(){return lvRun(async()=>{
+ const name=L.tenant.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+ const{error}=await sb.rpc('create_tenant',{p_slug:L.tenant,p_name:name,p_industry:'Manufacturing',p_template:'manufacturing'});
+ if(error)throw new Error(/duplicate|unique/i.test(error.message)?'That workspace ID is taken. Ask its owner to add you.':error.message);
+ await liveEnter('totp')})}
+
+function tokens(text){return esc(text).replace(/\[([A-Z]+)_(\d+)\]/g,'<mark>[$1_$2]</mark>')}
+
+Object.assign(V,{
+ai(){
+ const c=tc().providers;
+ return head('AI connections',`Connect the AI models ${CO()} already uses. Every call goes through the Data Rex gateway, which masks personal data and checks the purpose first. Credentials stay in the customer’s own cloud or vault.`)+`
+ <div class="grid g2">${Object.entries(PROVIDERS).map(([k,p])=>{const s=c[k];return `<div class="card"><div class="row between" style="align-items:flex-start"><div class="row"><span class="mono" style="background:${p.c}">${p.n[0]}</span><div><b style="font-weight:600;font-size:15.5px">${p.n}</b><div class="lbl">${p.by}</div></div></div>${s.on?(k==='claude'?'<span class="pill ok">Live</span>':'<span class="pill ok">Connected</span>'):'<span class="pill">Not connected</span>'}</div>
+  ${s.on?`<table style="margin-top:12px"><tbody><tr><td class="lbl">Region</td><td>${esc(s.region)}</td></tr><tr><td class="lbl">Model</td><td>${esc(s.model)}</td></tr><tr><td class="lbl">Access</td><td>${esc(s.auth)}</td></tr><tr><td class="lbl">Controls</td><td>Masking on${s.zdr?' · No data retention':''}${s.india?' · India region only':''}</td></tr></tbody></table>`:`<p class="lbl" style="margin:12px 0 0">${p.note}</p>`}
+  <div class="row" style="margin-top:14px">${act(s.on?'line sm':'blue sm',`data-prov="${k}"`,s.on?'Settings':'Connect')}${s.on?`<a class="btn line sm" href="#secure" data-chatp="${k}" style="text-decoration:none;display:inline-flex;align-items:center">Try it</a>`:''}</div></div>`}).join('')}</div>
+ <div class="card" style="margin-top:16px"><h2>How a request flows</h2>
+  <div class="steps" style="margin-top:6px">${[['1 · Employee or agent asks','From ChatGPT, Copilot, an MCP agent or the Data Rex chat, with a declared purpose.'],['2 · Data Rex checks and masks','Detects Aadhaar, PAN, phone, UPI, bank, card, names and health data, then masks or blocks by policy.'],['3 · Model answers in your cloud','Bedrock, Vertex AI or your API account in the region you chose. Only tokens are sent.'],['4 · Values restored and logged','Real values go back into the answer inside your network. Metadata is logged for a year.']].map(([a,b])=>`<div class="step"><b style="font-size:15px">${a}</b><p style="font-size:13.5px">${b}</p></div>`).join('')}</div></div>`;
+},
+secure(){
+ const c=tc().providers,on=Object.keys(PROVIDERS).filter(k=>c[k].on),pol=tc().ws.policy;
+ if(!on.includes(CHAT.provider))CHAT.provider=on[0]||'claude';
+ const pre=protect(CHAT.text,pol,{knownNames:known()});
+ const r=CHAT.res;
+ return head('Secure AI chat','Type anything, including real-looking personal data. Data Rex detects it as you type, applies this workspace’s policy, and only then calls the model.')+`
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:start">
+  <div class="card">
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px">
+    <div><label for="chatProv">AI model</label><select id="chatProv">${on.map(k=>`<option value="${k}" ${CHAT.provider===k?'selected':''}>${PROVIDERS[k].n} · ${esc(c[k].region)}</option>`).join('')}</select></div>
+    <div><label for="chatPurp">Purpose</label><select id="chatPurp">${PURPOSES.map(p=>`<option ${CHAT.purpose===p?'selected':''}>${p}</option>`).join('')}</select></div>
+   </div>
+   <label for="chatText" style="margin-top:12px">Message</label>
+   <textarea id="chatText" rows="6" style="width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px;resize:vertical">${esc(CHAT.text)}</textarea>
+   <div class="row" style="margin:8px 0 12px;gap:6px"><span class="lbl">Try:</span>${Object.keys(EXAMPLES).map(k=>`<button class="btn line sm" data-ex="${k}">${k}</button>`).join('')}</div>
+   <div class="lbl" style="margin-bottom:6px">Found as you type</div>
+   <div id="found" class="row" style="gap:6px;min-height:28px">${foundPills(pre,pol)}</div>
+   <button class="btn blue full" style="margin-top:14px" data-act="send" ${CHAT.busy||!CHAT.text.trim()?'disabled':''}>${CHAT.busy?'Checking and asking…':'Send securely'}</button>
+   <p class="lbl" style="margin:10px 0 0">Policy: ${esc(TPL[tc().ws.template]?.label||'Custom')} · <a href="#workspace">change</a></p>
+  </div>
+  <div class="grid">
+   ${r?`<div class="card"><div class="row between"><h2 style="margin:0">Decision</h2><span class="pill ${r.decision}">${cap(r.decision)}</span></div>
+     <p style="margin:8px 0 0">${esc(r.why)}</p></div>
+    <div class="card"><div class="lbl" style="margin-bottom:6px">${r.dry?'What would be sent to '+esc(PROVIDERS[r.provider].n):'What '+esc(PROVIDERS[r.provider].n)+' received'}</div><pre>${r.decision==='blocked'?'Nothing. The request was stopped before it left the network.':tokens(r.masked)}</pre></div>
+    ${r.answer!=null?`<div class="card"><div class="row between"><h2 style="margin:0">Answer</h2><div class="seg"><button class="${CHAT.raw?'':'on'}" data-raw="0">Restored</button><button class="${CHAT.raw?'on':''}" data-raw="1">As the AI wrote it</button></div></div>
+     <div style="white-space:pre-wrap;margin-top:12px">${CHAT.raw?tokens(r.answer):marked(r.restored,r.vault)}</div>
+     <p class="lbl" style="margin:12px 0 0">${r.provider==='claude'?'Answered live by Claude through this demo.':`Demo answer from Claude. In production this request goes to ${esc(PROVIDERS[r.provider].n)} in ${esc(r.region)}.`} Highlighted values were put back inside your network.</p></div>`:''}`
+   :`<div class="card"><h2>What happens when you send</h2>${['Personal data is found and tagged.','Blocked categories stop the request.','Masked values become tokens like [PHONE_1].','The model answers using tokens only.','Real values are restored for you, and the call is logged without the text.'].map((x,i)=>`<div class="check"><span class="dot">${i+1}</span><div>${x}</div></div>`).join('')}</div>`}
+  </div></div>`;
+},
+workspace(){
+ const w=tc().ws;
+ const ppl=parseInt(String(client().people).replace(/\D/g,''))||1000,gb=x=>(x*ppl/1000).toFixed(1);
+ const store=[['Personal data index (metadata only)',+gb(0.6)],['AI audit log',+gb(0.45)],['Consent and rights records',+gb(0.2)],['Evidence packs',+gb(0.3)]],used=store.reduce((a,x)=>a+x[1],0),quota=50;
+ return head('Workspace',`How ${CO()} uses Data Rex: which data AI may see, where it lives, who holds the keys, and how much space it uses. Each customer’s workspace is isolated from every other.`)+`
+ <div class="card"><h2>Use case</h2><div class="grid g3" style="gap:10px">${Object.entries(TPL).map(([k,t])=>`<button class="opt ${w.template===k?'on':''}" data-tpl="${k}" style="margin:0" ${RO()?'disabled':''}><span class="dot ${w.template===k?'y':''}"></span><span><b>${t.label}</b><span class="lbl">${Object.values(t.policy).filter(x=>x==='block').length} blocked · ${Object.values(t.policy).filter(x=>x==='mask').length} masked</span></span></button>`).join('')}</div></div>
+ <div class="grid g2" style="margin-top:16px;align-items:start">
+  <div class="card"><h2>What AI may see</h2><table class="stack"><thead><tr><th>Personal data</th><th>Rule for AI</th></tr></thead><tbody>
+   ${Object.keys(CATEGORIES).map(k=>`<tr><td>${CATEGORIES[k]}</td><td><div class="seg">${['mask','block','allow'].map(a=>`<button class="${(w.policy[k]||'mask')===a?'on':''} p${a[0]==='b'?'b':a[0]==='a'?'a':'m'}" data-pol="${k}:${a}" ${RO()?'disabled':''}>${cap(a)}</button>`).join('')}</div></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="grid">
+   <div class="card"><h2>Where data lives and who holds the keys</h2><div class="grid" style="gap:10px">
+    ${wsel('wsRes','Data residency',['India only','India, with approved processors abroad'],w.residency)}
+    ${wsel('wsKeys','Encryption keys',['Customer-managed key (BYOK)','Data Rex managed key'],w.keys)}
+    ${wsel('wsDep','Deployment',['Data Rex cloud, India region','Customer’s own cloud account','On-premise'],w.deploy)}
+    ${wsel('wsRet','Keep AI audit log for',['1 year','2 years','3 years','7 years'],w.retention)}
+    <p class="lbl" style="margin:0">Rule 6 needs logs kept for at least one year, so shorter periods are not offered.</p></div></div>
+   <div class="card"><div class="row between"><h2 style="margin:0">Storage used</h2><span class="lbl">${used.toFixed(1)} GB of ${quota} GB</span></div>
+    <div class="bar" style="margin:12px 0 14px"><i style="width:${Math.min(100,used/quota*100)}%"></i></div>
+    ${store.map(([a,b])=>`<div class="row between" style="padding:6px 0;border-bottom:1px solid var(--line)"><span>${a}</span><span class="lbl">${b.toFixed(1)} GB</span></div>`).join('')}
+    <p class="lbl" style="margin:10px 0 0">Sample figures sized to ${esc(client().people)} people. Data Rex stores metadata, not the records themselves.</p></div>
+  </div></div>
+ <p class="note">${DB&&OWNER?'Changes save to this tenant straight away.':'Changes last for this session. Only the workspace owner can save them.'}</p>`;
+}});
+const wsel=(id,l,o,v)=>`<div><label for="${id}">${l}</label><select id="${id}" ${RO()?'disabled':''}>${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></div>`;
+function foundPills(pre,pol){if(!pre.hits.length)return'<span class="lbl">No personal data found</span>';return Object.entries(pre.counts).map(([k,n])=>{const a=pol[k]||'mask';return `<span class="pill ${a==='block'?'blocked':a==='mask'?'masked':'ok'}">${CATEGORIES[k]}${n>1?' ×'+n:''} · ${a}</span>`}).join('')}
+
+function provModal(){
+ if(!PM){$('#modal').innerHTML='';return}
+ const p=PROVIDERS[PM.k],s=PM.s;
+ $('#modal').innerHTML=`<div class="modal" data-act="pmBg"><div class="box" role="dialog" aria-modal="true" aria-label="${p.n} settings">
+  <div class="row between"><div class="row"><span class="mono" style="background:${p.c}">${p.n[0]}</span><b style="font-size:16px">${p.n} · ${p.by}</b></div><button class="btn line sm" data-act="pmX">Close</button></div>
+  <form data-form="prov" class="grid" style="gap:12px;margin-top:18px">
+   ${sel('pmRegion','Region',p.regions,s.region)}${sel('pmModel','Model',p.models,s.model)}${sel('pmAuth','How Data Rex gets access',p.auth,s.auth)}
+   <div><label for="pmCred">${p.cred}</label><input type="text" id="pmCred" value="${esc(s.cred)}" placeholder="${esc(p.ph)}" autocomplete="off"><p class="lbl" style="margin:6px 0 0">A reference only. The secret itself stays in the customer’s ${PM.k==='bedrock'?'AWS account':PM.k==='gemini'?'Google Cloud project':'secrets vault'} and never reaches this page.</p></div>
+   <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="pmZdr" ${s.zdr?'checked':''} style="width:18px;height:18px"> Require no data retention by the AI provider</label>
+   <label style="display:flex;gap:10px;align-items:center;color:var(--ink);font-size:14px"><input type="checkbox" id="pmIndia" ${s.india?'checked':''} style="width:18px;height:18px"> Only allow India regions</label>
+   <p class="lbl" style="margin:0">${p.note}</p>
+   <div class="row" style="justify-content:flex-end">${s.on&&PM.k!=='claude'?'<button type="button" class="btn line" data-act="pmOff">Disconnect</button>':''}<button class="btn blue" type="submit">${s.on?'Save':'Connect and test'}</button></div>
+  </form></div></div>`;
+}
+async function sendChat(){if(LIVE&&S.auth?.live)return liveChat();
+ const pol=tc().ws.policy,prov=CHAT.provider,cfg=tc().providers[prov];
+ const r=protect(CHAT.text,pol,{knownNames:known()});
+ const base={provider:prov,region:cfg.region,model:cfg.model,purpose:CHAT.purpose,counts:r.counts,vault:r.vault,masked:r.masked};
+ const done=(decision,why,extra={})=>{CHAT.res={...base,decision,why,...extra};CHAT.busy=false;logAudit({ag:PROVIDERS[prov].n+' · '+cfg.model,sys:'Secure AI chat',pur:CHAT.purpose,d:decision,cats:r.counts,why});render()};
+ if(CHAT.purpose==='Not declared')return done('blocked','No purpose was declared. Personal data may be processed only for a specified, lawful purpose (Section 4).');
+ if(CHAT.purpose==='Marketing campaign'&&['phone','email','name'].some(k=>r.counts[k]))return done('blocked','These people have not consented to marketing. Contact details cannot go to an AI tool for a marketing campaign.');
+ if(cfg.india&&!/India|Mumbai|Hyderabad|Delhi|asia-south|ap-south/.test(cfg.region))return done('blocked',`${PROVIDERS[prov].n} is set to “India regions only”, but the region chosen is ${cfg.region}. Change the region in AI connections.`);
+ if(r.decision==='blocked')return done('blocked',`This workspace blocks ${r.blocked.map(k=>CATEGORIES[k].toLowerCase()).join(', ')} from going to any AI model. Remove it, or ask the DPO to change the policy in Workspace.`);
+ CHAT.busy=true;CHAT.res=null;render();
+ const sm=await window.claude?.use?.('sample');
+ if(!sm){CHAT.busy=false;CHAT.res={...base,decision:r.decision,why:'Checks passed, but live AI is not available in this view, so nothing was sent.'};render();return}
+ const prompt=`You are a helpful workplace assistant for an Indian company (purpose of this request: ${CHAT.purpose}). Some personal data in the message has been replaced with tokens such as [NAME_1], [PHONE_1] or [AADHAAR_1]. Use those tokens exactly as written wherever you refer to that data, never guess or invent the real values, and do not comment on the tokens. Answer briefly, in plain text, in at most 150 words.\n\nMessage:\n${r.masked}`;
+ try{
+  const out=await sm([{role:'user',content:prompt}],{cache:false,modelTier:'default'});
+  const ans=out.text||'';
+  done(r.decision,r.decision==='masked'?`${catList(Object.fromEntries(Object.entries(r.counts).filter(([k])=>(pol[k]||'mask')==='mask')))} masked before sending. Purpose “${CHAT.purpose}” recorded.`:`No personal data needed masking. Purpose “${CHAT.purpose}” recorded.`,{answer:ans,restored:restore(ans,r.vault)});
+ }catch(e){CHAT.busy=false;CHAT.res={...base,decision:r.decision,why:e?.code==='rate_limited'?'The AI is busy. Wait a minute and send again.':e?.code==='not_granted'?'Live AI was not allowed in this view.':'The AI call failed: '+(e?.message||'unknown error')};render()}
+}
+
+function layer(){
+ const v=route();let h='';
+ if(S.help){const steps=HELP[v]||HELP.overview;
+  h+=`<aside class="drawer" role="dialog" aria-label="Help guide"><div class="row between"><h2 style="margin:0;font-size:20px">Help guide</h2><button class="btn line sm" data-act="helpX">Close</button></div>
+  <p class="lbl" style="margin:6px 0 18px">You are viewing as ${P().n}.</p>
+  <div class="card" style="background:var(--soft);border:0"><b style="font-weight:600">On this screen</b>${steps.map((x,i)=>`<div class="check"><span class="dot y">${i+1}</span><div>${x}</div></div>`).join('')}</div>
+  <h2 style="margin-top:22px">Getting started as ${P().n}</h2>
+  ${P().nav.map((id,i)=>{const n=NAV.find(x=>x[0]===id);return `<div class="check"><span class="dot">${i+1}</span><div style="flex:1">${n?n[1]:id}<div class="lbl">${(HELP[id]||[''])[0]}</div></div><a class="go" href="#${id}">Open</a></div>`}).join('')}
+  <button class="btn blue full" style="margin-top:16px" data-act="tour">Take the 1-minute tour</button>
+  <h2 style="margin-top:22px">Need a person?</h2><p class="lbl" style="margin:0">Your Data Rex partner sets up connections with your IT team and runs the first mapping with you.</p></aside>`}
+ if(S.tour>=0){const t=TOUR[S.tour];
+  h+=`<div class="tour" role="dialog" aria-label="Product tour"><div class="lbl">Step ${S.tour+1} of ${TOUR.length}</div><b style="display:block;font-size:18px;margin:4px 0 6px">${t.t}</b><p style="margin:0 0 14px;opacity:.9">${t.d}</p>
+  <div class="row between"><button class="btn line sm" data-act="tourX">End tour</button><div class="row" style="gap:8px">${S.tour>0?'<button class="btn line sm" data-act="tourB">Back</button>':''}<button class="btn sm" data-act="tourN">${S.tour===TOUR.length-1?'Finish':'Next'}</button></div></div></div>`}
+ $('#layer').innerHTML=h;
+}
+
+/* ================= render ================= */
+const CON=['overview','sources','map','guard','ai','secure','workspace','consent','rights','processors','breach','evidence','rules','admin'];
+const route=()=>{const h=location.hash.slice(1);return CON.includes(h)?h:h==='signin'?'signin':'home'};
+function allowed(){return P().nav.filter(id=>OWNER||!CFG.hide.includes(id))}
+function render(){
+ const r=route();
+ if(r==='home'){$('#root').innerHTML=site();$('#layer').innerHTML='';snap();return}
+ if(r==='signin'||!S.auth){if(r!=='signin'&&!S.auth){history.replaceState(null,'','#signin')}$('#root').innerHTML=signin();$('#layer').innerHTML='';snap();return}
+ const ok=allowed();
+ watchTenant();
+ let v=r==='admin'?'admin':ok.includes(r)?r:ok[0]||'overview';
+ const c=client(),u=S.auth;
+ $('#root').innerHTML=`<div class="app"><aside class="side"><a class="logo" href="#home"><i>R</i>Data Rex</a>
+  ${NAV.map(([id,l],i)=>{if(!id){const nextIds=NAV.slice(i+1);const grp=[];for(const n of nextIds){if(!n[0])break;grp.push(n[0])}return grp.some(g=>ok.includes(g))?`<div class="grp">${l}</div>`:''}
+   if(!ok.includes(id))return'';return `<a class="nv ${id===v?'on':''}" href="#${id}">${l}${id==='overview'?`<span style="opacity:.6;font-size:13px">${score()}</span>`:id==='rights'&&RIGHTS.some(x=>x.age>60&&!S.rights[x.id])?'<span class="badge">1</span>':''}${OWNER&&CFG.hide.includes(id)?'<span style="opacity:.6;font-size:12px">hidden</span>':''}</a>`}).join('')}
+  ${OWNER?`<div class="grp">Owner</div><a class="nv ${v==='admin'?'on':''}" href="#admin">Admin</a>`:''}
+  <div class="foot">${LIVE?'Live: sign-in, AI connections, Secure AI chat, Workspace and AI log. Other screens use sample data.':'Sample data for demonstration'}</div></aside>
+  <div><div class="bar-top"><div class="ws"><b>${esc(c.name)}</b><span>Tenant ${esc(u.tenant)} · ${esc(c.industry)}</span></div>
+   ${RO()?'<span class="ro">Read-only</span>':''}
+   ${LIVE&&LV.role!=='owner'?`<span class="pill">${esc(ROLEN[LV.role]||'')}</span>`:`<label for="persona" class="lbl" style="margin:0">View as</label><select id="persona">${Object.entries(PERSONAS).map(([k,p])=>`<option value="${k}" ${S.persona===k?'selected':''}>${p.n}</option>`).join('')}</select>`}
+   <button class="icon" data-act="help" aria-label="Open help guide" title="Help guide">?</button>${themeBtn()}
+   <span class="avatar" title="${esc(u.email)}">${esc((u.email||'U')[0].toUpperCase())}</span><button class="btn line sm" data-act="signout">Sign out</button></div>
+  <main class="main">${V[v]()}</main></div></div>`;
+ layer();tick();snap();
+}
+function snap(){try{window.claude?.hot?.snapshot(()=>S)}catch(e){}}
+function tick(){const c=$('#clock');if(!c||!S.breach)return;const left=Math.max(0,72*3600e3-(Date.now()-S.breach)),h=Math.floor(left/3600e3),m=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;c.textContent=[h,m,s].map(n=>String(n).padStart(2,'0')).join(':');$('#clockBar').style.width=(left/(72*3600e3)*100)+'%'}
+setInterval(tick,1000);
+
+/* ================= owner-only settings ================= */
+async function saveCfg(action){
+ CFG.log.unshift({t:new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}),a:action});CFG.log=CFG.log.slice(0,30);
+ render();
+ if(!DB||!OWNER)return;
+ try{await DB.doc('admin/config').set(JSON.parse(JSON.stringify(CFG)))}catch(e){toast('Could not save. Only the owner can change admin settings.')}
+}
+const okCfg=d=>d&&Array.isArray(d.clients)&&d.clients.length&&Array.isArray(d.hide);
+
+/* ================= events ================= */
+const newTok=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+const ROACT=new Set(['invite','runMap','mask','pubTa','startDrill','endDrill','genEv']);
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,a[data-act],a[data-tenant],a[data-chatp],tr[data-log],.modal');if(!t)return;
+ const a=t.dataset.act,d=t.dataset;
+ if(a==='wBg'){if(e.target===t){W=null;wizard()}return}
+ if(a==='pmBg'){if(e.target===t){PM=null;provModal()}return}
+ if(t.classList.contains('modal'))return;
+ if(t.tagName==='A'&&(a||d.tenant))e.preventDefault();
+ if(RO()&&(ROACT.has(a)||d.src||d.wd||d.rr||d.dpa!=null||d.prov||d.tpl||d.pol||a==='send')){toast('Your role is read-only');return}
+ if(a==='theme'){window.DRT.set(theme()==='dark'?'light':'dark');render();if(W)wizard();return}
+ /* sign in */
+ if(d.tenant){L.tenant=d.tenant;L.err='';render();return}
+ if(a==='lvMode'){LV.signup=!LV.signup;L.err='';LV.info='';render();return}
+ if(a==='lvReset'){if(!L.email){L.err='Type your email first.';render();return}sb.auth.resetPasswordForEmail(L.email,{redirectTo:location.origin+location.pathname}).then(()=>{LV.info='If that email has an account, a reset link is on its way.';render()});return}
+ if(a==='lvEnroll'){liveEnroll();return}
+ if(a==='lvSkip'){lvRun(()=>liveEnter('none'));return}
+ if(a==='lvCreate'){liveCreate();return}
+ if(a==='lBack'){L.step=0;render();return}
+ if(a==='sso'){L.email=L.email||'you@'+(L.tenant||'company')+'.in';L.step=2;render();return}
+ if(d.mfa){L.mfa=d.mfa;render();return}
+ if(a==='lNext'){L.step=3;render();setTimeout(()=>$('#otp0')?.focus(),30);if(L.mfa==='sms'||L.mfa==='email')toast('Demo: a code would be sent now');return}
+ if(a==='lMfa'){L.step=2;render();return}
+ if(a==='resend'){toast('A new code was sent');return}
+ if(a==='lCode'){L.step=4;render();return}
+ if(d.pick){S.persona=d.pick;render();return}
+ if(a==='enter'){S.auth={tenant:L.tenant,email:L.email,mfa:L.mfa};L.step=0;toast('Signed in as '+P().n);go(P().nav[0]);return}
+ if(a==='signout'){if(LIVE){sb.auth.signOut().catch(()=>{});LT=null;LV={busy:false,info:'',signup:false,qr:null,factor:null,row:null,role:null}}S.auth=null;S.help=false;S.tour=-1;L={step:0,tenant:'',email:'',mfa:'totp',err:''};go('signin');return}
+ /* help and tour */
+ if(a==='help'){S.help=!S.help;layer();return}
+ if(a==='helpX'){S.help=false;layer();return}
+ if(a==='tour'){S.help=false;S.tour=0;go(TOUR[0].go);layer();return}
+ if(a==='tourN'){if(S.tour>=TOUR.length-1){S.tour=-1;layer();toast('Tour finished. Open Help any time from the ? button.');return}S.tour++;const g=TOUR[S.tour].go;if(!allowed().includes(g)){S.persona='dpo'}go(g);return}
+ if(a==='tourB'){S.tour=Math.max(0,S.tour-1);go(TOUR[S.tour].go);return}
+ if(a==='tourX'){S.tour=-1;layer();return}
+ /* AI */
+ if(d.prov){PM={k:d.prov,s:{...tc().providers[d.prov]}};provModal();return}
+ if(a==='pmX'){PM=null;provModal();return}
+ if(a==='pmOff'){tc().providers[PM.k].on=false;PM=null;provModal();saveTC('Disconnected');return}
+ if(d.chatp){CHAT.provider=d.chatp;CHAT.res=null;return}
+ if(d.ex){const x=EXAMPLES[d.ex];CHAT.text=x.t;CHAT.purpose=x.p;CHAT.res=null;render();return}
+ if(a==='send'){sendChat();return}
+ if(d.raw!=null){CHAT.raw=d.raw==='1';render();return}
+ if(d.tpl){tc().ws.template=d.tpl;tc().ws.policy={...TPL[d.tpl].policy};saveTC('Policy set to '+TPL[d.tpl].label);return}
+ if(d.pol){const[k,v]=d.pol.split(':');tc().ws.policy[k]=v;tc().ws.template='custom';saveTC(CATEGORIES[k]+' set to '+v);return}
+ /* wizard */
+ if(d.src){W={src:d.src,step:0,who:'',os:'win',tok:newTok(),v:0};wizard()}
+ else if(d.who){W.who=d.who;wizard()}
+ else if(d.os){W.os=d.os;wizard()}
+ else if(d.copy){navigator.clipboard?.writeText(d.copy).then(()=>toast('Copied'),()=>toast('Copy is not allowed here; select the text instead'))}
+ else if(a==='wNext'){if(W.step===0){W.step=1;wizard()}else{W.step=2;verify()}}
+ else if(a==='wBack'){W.step=0;wizard()}
+ else if(a==='wClose'){if(W&&W.who==='it'&&W.step===1)toast('Setup link ready for IT support');W=null;wizard()}
+ else if(a==='invite'){W={src:SOURCES.find(s=>!S.connected.includes(s.id))?.id||'csv',step:1,who:'it',os:'win',tok:newTok(),v:0};wizard()}
+ /* modules */
+ else if(d.cat){S.srcCat=d.cat;render()}
+ else if(d.rf){S.ruleF=d.rf;render()}
+ else if(d.msys){S.mapSys=d.msys;render()}
+ else if(a==='runMap'){S.scanning=true;S.mapped=false;render();S.connected.forEach((id,i)=>setTimeout(()=>{const el=$('#st-'+id);if(el)el.textContent='scanning…'},i*250));setTimeout(()=>{S.scanning=false;S.mapped=true;render();toast(`Mapping done: ${S.connected.reduce((a,id)=>a+MAP[id].length,0)} kinds of personal data found`)},S.connected.length*250+600)}
+ else if(a==='mask'){S.masking=!S.masking;render();toast(S.masking?'Guard is on. AI tools now get only what each purpose allows.':'Guard is off.')}
+ else if(d.log!=null){S.guardSel=+d.log;render()}
+ else if(d.wd){S.withdrawn.push(d.wd);render();toast('Consent withdrawn. AI tools and systems stopped; erasure scheduled.')}
+ else if(d.lang){S.noticeLang=d.lang;render()}
+ else if(a==='pubTa'){S.tamil=true;S.noticeLang='ta';render();toast('Tamil notice sent to 1,640 workers')}
+ else if(d.rr){S.rights[d.rr]=1;render();toast('Reply drafted from the data map and approved')}
+ else if(d.dpa!=null){S.dpa.push(+d.dpa);render();toast('DPDP processor contract sent for e-signature')}
+ else if(a==='startDrill'){S.breach=Date.now();render();toast('72-hour clock started. Scope pulled from the data map.')}
+ else if(a==='endDrill'){S.breach=null;render()}
+ else if(a==='genEv'){S.evidence=true;render();toast('Evidence pack generated')}
+ else if(a==='copyEv'){navigator.clipboard?.writeText(`${client().name}: DPDP evidence pack. Readiness ${score()}/100. ${S.connected.length} sources mapped. AI access log kept 1 year. Consent records with notice versions. Breach drill ${S.breach?'done':'pending'}.`).then(()=>toast('Summary copied'),()=>toast('Copy is not allowed here'))}
+ else if(!OWNER){}
+ else if(d.cl){CFG.active=d.cl;const keep={auth:S.auth,persona:S.persona};S=Object.assign(JSON.parse(JSON.stringify(S0)),keep);saveCfg('Showing '+client().name+' in the demo')}
+ else if(d.rm){const n=CFG.clients.find(x=>x.id===d.rm)?.name;CFG.clients=CFG.clients.filter(x=>x.id!==d.rm);if(CFG.active===d.rm)CFG.active=CFG.clients[0].id;saveCfg('Removed '+n)}
+ else if(a==='reset'){const keep={auth:S.auth,persona:S.persona};S=Object.assign(JSON.parse(JSON.stringify(S0)),keep);saveCfg('Reset demo for '+client().name);toast('Demo reset')}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(PM){PM=null;provModal();return}if(W){W=null;wizard();return}if(S.help){S.help=false;layer();return}}
+ const t=e.target.closest?.('tr[data-log]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.guardSel=+t.dataset.log;render()}
+ if(e.target.id?.startsWith('otp')&&e.key==='Backspace'&&!e.target.value){const i=+e.target.id.slice(3);$('#otp'+(i-1))?.focus()}
+});
+document.addEventListener('input',e=>{
+ const id=e.target.id||'';
+ if(id.startsWith('otp')){e.target.value=e.target.value.replace(/\D/g,'').slice(-1);if(e.target.value){const i=+id.slice(3);$('#otp'+(i+1))?.focus()}}
+ if(id==='ruleQ'){S.ruleQ=e.target.value;const pos=e.target.selectionStart;render();const q=$('#ruleQ');if(q){q.focus();q.setSelectionRange(pos,pos)}}
+ if(id==='lTenant')L.tenant=e.target.value.trim();
+ if(id==='chatText'){CHAT.text=e.target.value;const pre=protect(CHAT.text,tc().ws.policy,{knownNames:known()});const f=$('#found');if(f)f.innerHTML=foundPills(pre,tc().ws.policy);const b=$('[data-act=send]');if(b&&!CHAT.busy)b.disabled=!CHAT.text.trim()}
+ if(id==='lEmail')L.email=e.target.value.trim();
+});
+document.addEventListener('paste',e=>{if(!(e.target.id||'').startsWith('otp'))return;const v=(e.clipboardData?.getData('text')||'').replace(/\D/g,'').slice(0,6);if(v.length<2)return;e.preventDefault();[...v].forEach((ch,i)=>{const f=$('#otp'+i);if(f)f.value=ch});$('#otp'+Math.min(5,v.length))?.focus()});
+document.addEventListener('change',e=>{
+ if(e.target.id==='persona'){S.persona=e.target.value;S.tour=-1;const r=route();toast('Viewing as '+P().n);if(!allowed().includes(r)&&r!=='admin')go(allowed()[0]);else render();return}
+ if(e.target.id==='chatProv'){CHAT.provider=e.target.value;CHAT.res=null;render();return}
+ if(e.target.id==='chatPurp'){CHAT.purpose=e.target.value;return}
+ const wsm={wsRes:'residency',wsKeys:'keys',wsDep:'deploy',wsRet:'retention'}[e.target.id];
+ if(wsm){tc().ws[wsm]=e.target.value;saveTC('Workspace updated');return}
+ const m={simAgent:'agent',simData:'data',simPurp:'purpose'}[e.target.id];
+ if(m){S.sim[m]=e.target.value;render();document.getElementById(e.target.id)?.focus();return}
+ if(e.target.id==='wFile'&&e.target.files[0])toast('Read '+e.target.files[0].name+' in your browser; nothing is uploaded in this demo');
+ const h=e.target.dataset.hide;
+ if(h&&OWNER){CFG.hide=e.target.checked?CFG.hide.filter(x=>x!==h):[...CFG.hide,h];saveCfg((e.target.checked?'Showed ':'Hid ')+h)}
+});
+document.addEventListener('submit',e=>{
+ const f=e.target.dataset.form;
+ if(f||e.target.id==='addCl')e.preventDefault();
+ if(f==='tenant'){const v=($('#lTenant').value||'').trim().toLowerCase();if(!/^[a-z0-9][a-z0-9-]{2,40}$/.test(v)){L.err='Use letters, numbers and hyphens, like kovai-pumps.';render();return}L.tenant=v;L.err='';if(LIVE){L.step=1;render();setTimeout(()=>$('#lEmail')?.focus(),30);return}const m=CFG.clients.find(c=>(c.tenant||c.id)===v);if(m&&m.id!==CFG.active&&OWNER){CFG.active=m.id;saveCfg('Signed in to tenant '+v)}L.step=1;render();setTimeout(()=>$('#lEmail')?.focus(),30);return}
+ if(f==='pw'&&LIVE){const em=$('#lEmail').value.trim(),pw=$('#lPw').value;$('#lPw').value='';liveAuth(em,pw);return}
+ if(f==='pw'){L.email=$('#lEmail').value.trim();$('#lPw').value='';L.step=2;render();return}
+ if(f==='code'){const code=[0,1,2,3,4,5].map(i=>$('#otp'+i).value).join('');if(code.length<6){toast('Enter all 6 digits');return}if(LIVE){liveVerify(code);return}L.step=4;render();return}
+ if(f==='prov'){const s=tc().providers[PM.k];const k=PM.k;Object.assign(s,{on:true,region:$('#pmRegion').value,model:$('#pmModel').value,auth:$('#pmAuth').value,cred:$('#pmCred').value.trim(),zdr:$('#pmZdr').checked,india:$('#pmIndia').checked});PM=null;provModal();saveTC(PROVIDERS[k].n+' connected');return}
+ if(f==='apikey'){$('#kSec').value='';W.step=2;verify();return}
+ if(e.target.id==='addCl'){if(!OWNER)return;const n=$('#nName').value.trim();if(!n)return;
+  const ten=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'client';
+  CFG.clients.push({id:'c'+Date.now().toString(36),name:n,industry:$('#nInd').value.trim()||'Manufacturing',people:$('#nPpl').value.trim()||'1,000',tenant:ten});saveCfg('Added client '+n+' (tenant '+ten+')')}
+});
+addEventListener('hashchange',()=>{render();const h=location.hash.slice(1);if(h.startsWith('s-'))document.getElementById(h)?.scrollIntoView();else scrollTo(0,0)});
+window.matchMedia?.('(prefers-color-scheme: dark)').addEventListener?.('change',()=>{window.DRT.apply();render()});
+
+function start(d){if(d&&typeof d==='object'&&Array.isArray(d.connected)){S=Object.assign(JSON.parse(JSON.stringify(S0)),d);S.scanning=false}render()}
+const H=window.claude?.hot;
+if(H?.ready)H.ready(start);else start(H?.data??{});
+
+(async()=>{
+ try{
+  const u=await window.claude?.use?.('user');OWNER=(await u?.isOwner?.())??false;
+  DB=await window.claude?.use?.('db');
+  if(DB)DB.doc('admin/config').onSnapshot(s=>{if(s.exists&&okCfg(s.data())){CFG=JSON.parse(JSON.stringify(s.data()));if(!Array.isArray(CFG.log))CFG.log=[];CFG.clients.forEach(c=>{if(!c.tenant)c.tenant=c.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)});if(!document.activeElement?.closest?.('form'))render()}},()=>{});
+  render();
+ }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
