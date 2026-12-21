@@ -19,3 +19,5 @@ Other screens show sample data.
 The Supabase key in the page is the publishable key. It is safe to publish: row-level security in the database controls what each signed-in user can see.
 
 The same file still runs as the claude.ai demo, using sample sign-in.
+
+Live site: https://rajesh-productpro.github.io/data-rex/
